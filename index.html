@@ -254,15 +254,15 @@
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Dietary Preference</label>
             <select id="inpDiet" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 font-medium focus:border-blue-500 focus:outline-none">
-              <option value="indian_veg_eggs" selected>Indian Vegetarian + Eggs (No Raw Chicken)</option>
-              <option value="indian_chicken_baked">Indian Chicken &amp; Baked</option>
-              <option value="indian_pure_veg">Indian Pure Vegetarian</option>
-              <option value="omnivore">Standard Omnivore</option>
-              <option value="halal">Halal High-Protein</option>
-              <option value="high_protein_budget">High-Protein Budget</option>
-              <option value="keto">Keto / Low-Carb</option>
-              <option value="vegan">Vegan High-Protein</option>
-              <option value="pescatarian">Pescatarian</option>
+              <option value="all" selected>All Diet Styles (Show Everything)</option>
+              <option value="indian_spicy">🌶️ Indian Spicy &amp; Flavored</option>
+              <option value="chicken">🍗 All Chicken (Baked / Grilled / Bowls)</option>
+              <option value="vegetarian">🥗 All Vegetarian (Paneer / Dal / Soya)</option>
+              <option value="vegan">🌱 All Vegan (Plant-Based High-Protein)</option>
+              <option value="eggs_dairy">🥚 Eggs &amp; High-Protein Dairy</option>
+              <option value="seafood">🐟 Fish &amp; Seafood</option>
+              <option value="budget">💰 High-Protein Budget &amp; Meal Prep</option>
+              <option value="keto">🥑 Keto / Low-Carb</option>
             </select>
           </div>
 
@@ -316,35 +316,84 @@
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-blue-700">PAKK21 Dynamic Summary</h4>
             <p class="text-sm text-slate-700 mt-1.5 leading-relaxed" id="goalSummaryBanner"></p>
           </div>
+
+          <!-- QUICK PERSONAL GOAL & PRIORITY MUSCLE QUIZ -->
+          <div class="pakk-card p-5 space-y-4 border-t-4 border-t-indigo-600">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Quick Personalization Quiz</span>
+                <h4 class="text-base font-extrabold text-slate-900">What is your dream look &amp; focus muscle?</h4>
+              </div>
+              <span id="quizFocusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Defined • Abs &amp; Core</span>
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-xs font-bold text-slate-700">1. Choose your physique goal:</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="quizGoalGroup">
+                <button type="button" data-goal="lean" class="quiz-goal-btn py-2 px-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-300 transition">🔥 Lean &amp; Shredded</button>
+                <button type="button" data-goal="muscular" class="quiz-goal-btn py-2 px-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-300 transition">💪 Muscular &amp; Broad</button>
+                <button type="button" data-goal="defined" class="quiz-goal-btn py-2 px-2.5 rounded-xl text-xs font-bold border border-indigo-600 bg-indigo-50 text-indigo-700 transition">✨ Toned &amp; Defined</button>
+                <button type="button" data-goal="athletic" class="quiz-goal-btn py-2 px-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-300 transition">⚡ Athletic Power</button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-xs font-bold text-slate-700">2. Which muscle do you want to grow or define most?</p>
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="quizMuscleGroup">
+                <button type="button" data-muscle="Abs & Core" class="quiz-muscle-btn py-2 px-2 rounded-xl text-xs font-bold border border-indigo-600 bg-indigo-50 text-indigo-700 transition">Abs</button>
+                <button type="button" data-muscle="Arms" class="quiz-muscle-btn py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-300 transition">Arms</button>
+                <button type="button" data-muscle="Chest" class="quiz-muscle-btn py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-300 transition">Chest</button>
+                <button type="button" data-muscle="Back" class="quiz-muscle-btn py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-300 transition">Back</button>
+                <button type="button" data-muscle="Shoulders" class="quiz-muscle-btn py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-300 transition">Shoulders</button>
+                <button type="button" data-muscle="Legs" class="quiz-muscle-btn py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-300 transition">Legs</button>
+              </div>
+            </div>
+
+            <div id="quizResultBox" class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100 text-xs text-slate-700 leading-relaxed"></div>
+
+            <button type="button" id="applyQuizBtn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition">
+              🎯 Show Recommended Workouts for My Selected Muscle
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== TAB 2: 90-DAY PLAN ==================== -->
     <section id="tab-plan" class="tab-panel hidden fade-in space-y-6">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Periodized Blueprint</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">90-Day Abs Transformation Plan</h2>
-        <p class="text-slate-500 text-sm mt-1">Tailored for <strong id="planExpLabel" class="text-blue-700">Intermediate</strong> • <strong id="planEquipLabel" class="text-sky-600">Full Gym</strong></p>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Structured Roadmap</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">90-Day Transformation Plan</h2>
+          <p class="text-slate-500 text-sm mt-1">
+            Click any phase below to see your exact action steps for <strong id="planExpLabel" class="text-slate-900">Intermediate</strong> • <strong id="planEquipLabel" class="text-slate-900">Full Gym</strong>.
+          </p>
+        </div>
       </div>
 
-      <div id="phasesContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-5"></div>
+      <!-- Selectable Phase 1 / 2 / 3 Cards -->
+      <div id="phasesContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
 
-      <div class="pakk-card p-5 sm:p-6">
-        <h3 class="text-lg font-extrabold text-slate-900 mb-4">Weekly Training Split</h3>
-        <div class="overflow-x-auto custom-scroll">
-          <table class="w-full text-sm text-left">
-            <thead>
-              <tr class="border-b border-slate-200 bg-iceBlue text-xs uppercase tracking-wider text-blue-900">
-                <th class="py-3 px-3 rounded-l-lg">Day</th>
-                <th class="py-3 px-3">Session Focus</th>
-                <th class="py-3 px-3">Core Work</th>
-                <th class="py-3 px-3 rounded-r-lg">Conditioning</th>
-              </tr>
-            </thead>
-            <tbody id="weeklyScheduleBody" class="divide-y divide-slate-100"></tbody>
-          </table>
+      <!-- Active Phase Action Guide -->
+      <div id="activePhaseDetail" class="pakk-card p-5 sm:p-6 bg-iceBlue/50 border-blue-200 space-y-4"></div>
+
+      <!-- Weekly Training Split Table -->
+      <div class="pakk-card p-5 space-y-3 overflow-x-auto custom-scroll">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-slate-900">Weekly Training Split</h3>
+          <span class="text-[11px] font-semibold text-blue-700">Tap any training day to jump to its workouts →</span>
         </div>
+        <table class="w-full text-xs text-left min-w-[560px]">
+          <thead>
+            <tr class="border-b border-slate-200 bg-iceBlue text-[11px] uppercase tracking-wider text-blue-900">
+              <th class="py-3 px-3 rounded-l-lg">Day</th>
+              <th class="py-3 px-3">Main Focus</th>
+              <th class="py-3 px-3">Core Work</th>
+              <th class="py-3 px-3 rounded-r-lg">Conditioning</th>
+            </tr>
+          </thead>
+          <tbody id="weeklyScheduleBody" class="divide-y divide-slate-100"></tbody>
+        </table>
       </div>
     </section>
 
@@ -352,25 +401,24 @@
     <section id="tab-workouts" class="tab-panel hidden fade-in space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Fitness Vector Icons &amp; Workout Clipart</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Workouts &amp; Form Guide</h2>
-          <p class="text-slate-500 text-sm mt-1"><span id="exerciseCountLabel" class="text-slate-900 font-bold">32</span> exercises with clean flat duotone fitness vector icons, equipment silhouettes, and simple movement clipart.</p>
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Exercise Library &amp; Coaching</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Workouts &amp; Form</h2>
+          <p class="text-slate-500 text-sm mt-1">Showing <strong id="exerciseCountLabel" class="text-slate-900">0</strong> exercises. Tap any card for form cues, mistakes to avoid, and YouTube tutorials.</p>
         </div>
-
-        <div class="flex flex-wrap gap-2.5">
-          <input id="searchExercise" type="text" placeholder="Search exercises..." class="rounded-xl bg-white border border-slate-200 px-3.5 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none w-44 sm:w-52 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input id="searchExercise" type="text" placeholder="Search exercise or muscle..." class="rounded-xl bg-white border border-slate-200 px-3.5 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none w-48 sm:w-52 shadow-sm">
+          <select id="filterSplitDay" class="rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 focus:border-blue-500 focus:outline-none shadow-sm">
+            <option value="all">All Days (Full Library)</option>
+          </select>
           <select id="filterMuscle" class="rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 focus:border-blue-500 focus:outline-none shadow-sm">
-            <option value="all">All Muscle Groups</option>
-            <option value="Legs">Legs</option>
+            <option value="all">All Muscles</option>
             <option value="Abs & Core">Abs &amp; Core</option>
             <option value="Chest">Chest</option>
             <option value="Back">Back</option>
             <option value="Shoulders">Shoulders</option>
             <option value="Arms">Arms</option>
+            <option value="Legs">Legs</option>
             <option value="Cardio & HIIT">Cardio &amp; HIIT</option>
-          </select>
-          <select id="filterSplitDay" class="rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs font-bold text-blue-700 focus:border-blue-500 focus:outline-none shadow-sm">
-            <option value="all">All Days (Full Library)</option>
           </select>
           <select id="filterEquipLib" class="rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 focus:border-blue-500 focus:outline-none shadow-sm">
             <option value="all">All Equipment</option>
@@ -381,88 +429,156 @@
         </div>
       </div>
 
+      <!-- Smart Pre/Post-Workout Fuel & Snacks Panel -->
+      <div id="workoutFuelPanel" class="pakk-card p-5 space-y-4 bg-emerald-50/40 border-emerald-200"></div>
+
+      <!-- Workout Cards Grid -->
       <div id="workoutGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+
+      <!-- Personalized Warm-Up, Stretching, Muscle Growth & Recovery Guide -->
+      <div class="space-y-4 pt-4 border-t border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Personalized Coaching</span>
+            <h3 class="text-xl font-extrabold text-slate-900">Warm-Up, Stretching &amp; Recovery Guide</h3>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+            <span id="guideExpLabel">Intermediate</span> • <span id="guideEquipLabel">Full Gym</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="pakk-card p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-extrabold text-slate-900">🔥 Pre-Workout Warm-Up</h4>
+              <span id="warmupDurationBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">8–10 min</span>
+            </div>
+            <ul id="warmupList" class="space-y-2 text-xs"></ul>
+          </div>
+
+          <div class="pakk-card p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-extrabold text-slate-900">🧘 Post-Workout Stretching &amp; Relaxation</h4>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">5–8 min</span>
+            </div>
+            <ul id="cooldownList" class="space-y-2 text-xs"></ul>
+          </div>
+
+          <div class="pakk-card p-5 space-y-3">
+            <h4 class="text-sm font-extrabold text-slate-900">📈 Muscle Growth (Hypertrophy) Techniques</h4>
+            <div id="hypertrophyList" class="space-y-2.5 text-xs"></div>
+          </div>
+
+          <div class="pakk-card p-5 space-y-3">
+            <h4 class="text-sm font-extrabold text-slate-900">💤 Recovery &amp; Soreness Guide</h4>
+            <div id="recoveryList" class="space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== TAB 4: DIET & RECIPES ==================== -->
     <section id="tab-diet" class="tab-panel hidden fade-in space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Personalized Nutrition</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Diet &amp; High-Protein Recipes</h2>
-          <p class="text-slate-500 text-sm mt-1">Showing <strong id="recipeCountLabel" class="text-slate-900">30</strong> recipes across 8 diet filters • Click any card for ingredients &amp; simple cooking steps.</p>
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600">High-Protein Home Kitchen</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Diet &amp; Recipes</h2>
+          <p class="text-slate-500 text-sm mt-1">Showing <strong id="recipeCountLabel" class="text-slate-900">0</strong> easy home-cooked recipes grouped by flavor &amp; diet style.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <select id="filterRecipeCat" class="rounded-xl bg-white border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-700 focus:border-blue-500 focus:outline-none shadow-sm">
-            <option value="all">All Diet Styles (30)</option>
-            <option value="Indian Chicken & Baked">Indian Chicken &amp; Baked (8)</option>
-            <option value="Indian Veg + Eggs">Indian Vegetarian + Eggs (9)</option>
-            <option value="Pure Veg">Pure Vegetarian (4)</option>
-            <option value="Omnivore / Halal">Omnivore / Halal (3)</option>
-            <option value="High-Protein Budget">High-Protein Budget (3)</option>
-            <option value="Keto / Low-Carb">Keto / Low-Carb (1)</option>
-            <option value="Vegan">Vegan (1)</option>
-            <option value="Pescatarian">Pescatarian (1)</option>
+          <input id="searchRecipe" type="text" placeholder="Search ingredient or dish..." class="rounded-xl bg-white border border-slate-200 px-3.5 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none w-48 sm:w-56 shadow-sm">
+          <select id="filterRecipeCat" class="rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 focus:border-blue-500 focus:outline-none shadow-sm">
+            <option value="all">All Categories</option>
+            <option value="Indian Spicy">🌶️ Indian Spicy</option>
+            <option value="Chicken">🍗 Chicken</option>
+            <option value="Vegetarian">🥗 Vegetarian</option>
+            <option value="Vegan">🌱 Vegan</option>
+            <option value="Eggs & Dairy">🥚 Eggs &amp; Dairy</option>
+            <option value="Seafood">🐟 Seafood</option>
+            <option value="Budget">💰 Budget</option>
+            <option value="Keto / Low-Carb">🥑 Keto / Low-Carb</option>
           </select>
-          <button id="toggleGroceryBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">🛒 Weekly Grocery List</button>
+          <button id="toggleGroceryBtn" type="button" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
+            🛒 Grocery List
+          </button>
         </div>
       </div>
 
-      <!-- Collapsible Grocery List -->
-      <div id="groceryPanel" class="hidden pakk-card p-5 bg-iceBlue/50 border-blue-200 space-y-3">
+      <!-- Quick Category Filter Chips -->
+      <div class="flex flex-wrap gap-2" id="recipeChipBar">
+        <button type="button" data-rcat="all" class="rcat-chip px-3 py-1.5 rounded-full text-xs font-bold bg-blue-600 text-white shadow-sm transition">All</button>
+        <button type="button" data-rcat="Indian Spicy" class="rcat-chip px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition">🌶️ Indian Spicy</button>
+        <button type="button" data-rcat="Chicken" class="rcat-chip px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition">🍗 Chicken</button>
+        <button type="button" data-rcat="Vegetarian" class="rcat-chip px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition">🥗 Vegetarian</button>
+        <button type="button" data-rcat="Vegan" class="rcat-chip px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition">🌱 Vegan</button>
+        <button type="button" data-rcat="Eggs & Dairy" class="rcat-chip px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition">🥚 Eggs &amp; Dairy</button>
+        <button type="button" data-rcat="Seafood" class="rcat-chip px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition">🐟 Seafood</button>
+        <button type="button" data-rcat="Budget" class="rcat-chip px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition">💰 Budget</button>
+        <button type="button" data-rcat="Keto / Low-Carb" class="rcat-chip px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition">🥑 Keto</button>
+      </div>
+
+      <!-- Collapsible Grocery Checklist -->
+      <div id="groceryPanel" class="hidden pakk-card p-5 space-y-4 bg-iceBlue/50 border-blue-200">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold text-blue-900">Auto-Generated Weekly Grocery Checklist</h3>
-          <span class="text-[11px] font-semibold text-blue-600">Saved automatically</span>
+          <h3 class="text-sm font-extrabold text-slate-900">Weekly High-Protein Grocery Checklist</h3>
+          <span class="text-[11px] font-semibold text-blue-700">Saved on your device</span>
         </div>
-        <div id="groceryListGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div id="groceryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs"></div>
       </div>
 
-      <div id="recipesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="recipesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- ==================== TAB 5: 90-DAY CHECKLIST ==================== -->
     <section id="tab-checklist" class="tab-panel hidden fade-in space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Accountability Engine</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Daily Accountability</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">90-Day Habit Checklist</h2>
-          <p class="text-slate-500 text-sm mt-1">Check off all 6 daily non-negotiables. Progress persists locally in your browser.</p>
+          <p class="text-slate-500 text-sm mt-1">Check off all 6 daily non-negotiables to build your streak. Everything saves privately on your phone.</p>
         </div>
-        <button id="resetChecklistBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 transition self-start">Reset Progress</button>
+        <button id="resetChecklistBtn" type="button" class="self-start px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold transition">
+          Reset Progress
+        </button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="pakk-card p-5 md:col-span-2 space-y-2.5">
-          <div class="flex items-center justify-between text-xs font-bold">
-            <span class="text-slate-700">Overall 90-Day Completion (<span id="completedChecksCount">0</span> / 540 checks)</span>
-            <span id="overallPctText" class="text-blue-700 font-black">0%</span>
+      <!-- Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="pakk-card p-5 space-y-2">
+          <p class="text-[11px] font-bold uppercase text-slate-500">Overall Completion</p>
+          <div class="flex items-end justify-between">
+            <p class="text-3xl font-black text-blue-600" id="overallPctText">0%</p>
+            <p class="text-xs text-slate-500"><strong id="completedChecksCount" class="text-slate-900">0</strong> / 540 checks</p>
           </div>
-          <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden border border-slate-200">
-            <div id="overallProgressBar" class="h-full bg-gradient-to-r from-blue-600 to-sky-400 transition-all duration-300" style="width: 0%;"></div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="overallProgressBar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
           </div>
         </div>
-        <div class="pakk-card p-5 flex items-center justify-between bg-iceBlue/60 border-blue-200">
+        <div class="pakk-card p-5 flex items-center justify-between">
           <div>
-            <p class="text-xs font-bold uppercase text-blue-700">Current Streak</p>
-            <p class="text-3xl font-black text-slate-900 mt-0.5"><span id="streakBig">0</span> <span class="text-sm font-bold text-slate-500">days</span></p>
+            <p class="text-[11px] font-bold uppercase text-slate-500">Current Streak</p>
+            <p class="text-3xl font-black text-slate-900 mt-1"><span id="streakBig">0</span> <span class="text-base font-bold text-slate-500">days</span></p>
           </div>
-          <div class="text-4xl">🔥</div>
+          <span class="text-4xl">🔥</span>
+        </div>
+        <div class="pakk-card p-5 flex flex-col justify-between">
+          <p class="text-[11px] font-bold uppercase text-slate-500">Active View</p>
+          <span id="activePhaseBadge" class="inline-flex self-start mt-2 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-blue-50 text-blue-700 border border-blue-200">Phase 1: Days 1–30</span>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap gap-2">
-          <button data-cphase="1" class="cphase-btn px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-sm transition">Phase 1 (Days 1–30)</button>
-          <button data-cphase="2" class="cphase-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition">Phase 2 (Days 31–60)</button>
-          <button data-cphase="3" class="cphase-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition">Phase 3 (Days 61–90)</button>
-        </div>
-        <span id="activePhaseBadge" class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-full border border-blue-200">Phase 1: Days 1–30</span>
+      <!-- Phase Switcher -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-cphase="1" class="cphase-btn px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-sm transition">Phase 1 (Days 1–30)</button>
+        <button type="button" data-cphase="2" class="cphase-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition">Phase 2 (Days 31–60)</button>
+        <button type="button" data-cphase="3" class="cphase-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition">Phase 3 (Days 61–90)</button>
       </div>
 
+      <!-- Checklist Table -->
       <div class="pakk-card p-4 sm:p-5 overflow-x-auto custom-scroll">
-        <table class="w-full text-xs text-left min-w-[600px]">
+        <table class="w-full text-xs text-left min-w-[560px]">
           <thead>
-            <tr class="border-b border-slate-200 bg-iceBlue text-blue-900 uppercase tracking-wider">
+            <tr class="border-b border-slate-200 bg-iceBlue text-[11px] uppercase tracking-wider text-blue-900">
               <th class="py-3 px-2 rounded-l-lg">Day</th>
               <th class="py-3 px-2 text-center">Calories</th>
               <th class="py-3 px-2 text-center">Protein</th>
@@ -546,26 +662,26 @@
     const STORAGE_KEY = 'pakk21_state';
     const HABITS = ['Calories', 'Protein', 'Water', 'Steps', 'Workout', 'Sleep'];
     const DIET_LABELS = {
-      indian_veg_eggs: 'Indian Vegetarian + Eggs',
-      indian_chicken_baked: 'Indian Chicken & Baked',
-      indian_pure_veg: 'Indian Pure Vegetarian',
-      omnivore: 'Standard Omnivore',
-      halal: 'Halal High-Protein',
-      high_protein_budget: 'High-Protein Budget',
-      keto: 'Keto / Low-Carb',
-      vegan: 'Vegan High-Protein',
-      pescatarian: 'Pescatarian'
+      all: 'All Diet Styles',
+      indian_spicy: 'Indian Spicy & Flavored',
+      chicken: 'All Chicken',
+      vegetarian: 'All Vegetarian',
+      vegan: 'All Vegan',
+      eggs_dairy: 'Eggs & High-Protein Dairy',
+      seafood: 'Fish & Seafood',
+      budget: 'High-Protein Budget',
+      keto: 'Keto / Low-Carb'
     };
     const DIET_TO_RECIPE_CAT = {
-      indian_veg_eggs: 'Indian Veg + Eggs',
-      indian_chicken_baked: 'Indian Chicken & Baked',
-      indian_pure_veg: 'Pure Veg',
-      omnivore: 'Omnivore / Halal',
-      halal: 'Omnivore / Halal',
-      high_protein_budget: 'High-Protein Budget',
-      keto: 'Keto / Low-Carb',
+      all: 'all',
+      indian_spicy: 'Indian Spicy',
+      chicken: 'Chicken',
+      vegetarian: 'Vegetarian',
       vegan: 'Vegan',
-      pescatarian: 'Pescatarian'
+      eggs_dairy: 'Eggs & Dairy',
+      seafood: 'Seafood',
+      budget: 'Budget',
+      keto: 'Keto / Low-Carb'
     };
     const EQUIP_TO_FILTER = {
       gym: 'all',
@@ -575,100 +691,115 @@
     const FALLBACK_PHOTO = 'https://placehold.co/600x400/EFF6FF/1D4ED8?text=PAKK21+Form';
     const EXERCISE_PHOTOS = {};
 
+    const EXERCISES = [
+      { name: 'Barbell Back Squats', muscle: 'Legs', equip: 'Full Gym', sets: '4 × 8–10', rest: '120s', tempo: '3-1-1-0', cue: 'Brace core hard, keep chest proud, squat to parallel depth.', mistake: 'Letting knees cave inward or rounding lower back.' },
+      { name: 'Romanian Deadlifts (RDL)', muscle: 'Legs', equip: 'Full Gym', sets: '3 × 10–12', rest: '90s', tempo: '3-1-1-0', cue: 'Push hips straight back with soft knees until deep hamstring stretch.', mistake: 'Bending too much at the knees or letting bar drift away.' },
+      { name: 'Walking Lunges', muscle: 'Legs', equip: 'Home Dumbbells', sets: '3 × 12 / leg', rest: '75s', tempo: '2-0-1-0', cue: 'Take controlled strides, keep torso upright, drive through front heel.', mistake: 'Banging back knee into the floor or leaning far forward.' },
+      { name: 'Goblet Squats', muscle: 'Legs', equip: 'Home Dumbbells', sets: '3 × 12', rest: '75s', tempo: '3-1-1-0', cue: 'Hold dumbbell close to chest, sink deep between knees.', mistake: 'Heels lifting off the floor at the bottom.' },
+      { name: 'Bulgarian Split Squats', muscle: 'Legs', equip: 'Home Dumbbells', sets: '3 × 10 / leg', rest: '90s', tempo: '3-0-1-0', cue: 'Rear foot elevated, drop back knee straight toward floor.', mistake: 'Pushing off the rear foot instead of front leg.' },
+      { name: 'Kettlebell Swings', muscle: 'Legs', equip: 'Home Dumbbells', sets: '4 × 20', rest: '60s', tempo: 'Explosive', cue: 'Explosive hip snap; let arms act as ropes while core stays braced.', mistake: 'Squatting the weight down or lifting with shoulders.' },
+      { name: 'Barbell Bench Press', muscle: 'Chest', equip: 'Full Gym', sets: '4 × 8–10', rest: '120s', tempo: '2-1-1-0', cue: 'Retract shoulder blades, lower to mid-chest, press explosively.', mistake: 'Flaring elbows to 90° or bouncing bar off chest.' },
+      { name: 'Incline Dumbbell Press', muscle: 'Chest', equip: 'Home Dumbbells', sets: '4 × 8–12', rest: '90s', tempo: '2-1-1-0', cue: 'Set bench to 30°, elbows at 45°, press in a smooth arc.', mistake: 'Arching excessively or locking out harshly.' },
+      { name: 'Cable Crossovers', muscle: 'Chest', equip: 'Full Gym', sets: '3 × 12–15', rest: '60s', tempo: '2-1-2-0', cue: 'Slight elbow bend; focus on deep stretch and chest squeeze.', mistake: 'Turning the fly into a heavy pressing movement.' },
+      { name: 'Push-Ups', muscle: 'Chest', equip: 'Bodyweight Only', sets: '3 × 15–20', rest: '60s', tempo: '2-1-1-0', cue: 'Keep body in a straight rigid plank line from head to heels.', mistake: 'Letting hips sag or flaring elbows wide.' },
+      { name: 'Conventional Deadlifts', muscle: 'Back', equip: 'Full Gym', sets: '3 × 6–8', rest: '150s', tempo: '2-1-1-0', cue: 'Engage lats before pulling; drive floor away and lock out hips.', mistake: 'Rounding lower back off the floor.' },
+      { name: 'Lat Pulldowns', muscle: 'Back', equip: 'Full Gym', sets: '4 × 8–12', rest: '90s', tempo: '2-1-2-0', cue: 'Drive elbows down toward hips; squeeze lats without swinging.', mistake: 'Using body momentum to yank bar down.' },
+      { name: 'Seated Cable Rows', muscle: 'Back', equip: 'Full Gym', sets: '3 × 10–12', rest: '75s', tempo: '2-1-2-0', cue: 'Keep torso upright; pull handle to lower sternum and pause.', mistake: 'Rounding shoulders forward or leaning far back.' },
+      { name: 'Chest-Supported DB Rows', muscle: 'Back', equip: 'Home Dumbbells', sets: '4 × 10–12', rest: '75s', tempo: '2-1-2-0', cue: 'Keep sternum glued to incline bench; row toward hip pockets.', mistake: 'Lifting chest off pad to swing heavier weights.' },
+      { name: 'Pull-Ups', muscle: 'Back', equip: 'Bodyweight Only', sets: '3 × 6–12', rest: '90s', tempo: '2-1-2-0', cue: 'Pull chest toward the bar with full shoulder blade depression.', mistake: 'Half reps or kicking legs for momentum.' },
+      { name: 'Cable Face Pulls', muscle: 'Shoulders', equip: 'Full Gym', sets: '3 × 15', rest: '60s', tempo: '2-1-2-0', cue: 'Pull rope toward forehead with thumbs back; externally rotate.', mistake: 'Pulling too low or shrugging traps up.' },
+      { name: 'Seated DB Overhead Press', muscle: 'Shoulders', equip: 'Home Dumbbells', sets: '3 × 10–12', rest: '90s', tempo: '2-0-1-0', cue: 'Brace core tight; press overhead without flaring ribs.', mistake: 'Arching lower back off the bench pad.' },
+      { name: 'Dumbbell Lateral Raises', muscle: 'Shoulders', equip: 'Home Dumbbells', sets: '3 × 15', rest: '60s', tempo: '2-1-2-0', cue: 'Lead with elbows to shoulder height; lower slowly.', mistake: 'Swinging torso or shrugging shoulders.' },
+      { name: 'Dumbbell Hammer Curls', muscle: 'Arms', equip: 'Home Dumbbells', sets: '3 × 12', rest: '60s', tempo: '2-0-2-0', cue: 'Neutral palms facing inward; keep elbows pinned to sides.', mistake: 'Swinging elbows forward to heave the weight.' },
+      { name: 'Bench Dips (Triceps)', muscle: 'Arms', equip: 'Bodyweight Only', sets: '3 × 12–15', rest: '60s', tempo: '2-1-1-0', cue: 'Keep hips close to bench and elbows pointing straight back.', mistake: 'Dropping too deep and straining shoulders.' },
+      { name: 'Hanging Leg Raises', muscle: 'Abs & Core', equip: 'Bodyweight Only', sets: '3 × 12–15', rest: '60s', tempo: '2-1-2-0', cue: 'Curl pelvis upward at the top rather than swinging legs.', mistake: 'Only lifting with hip flexors using momentum.' },
+      { name: 'Kneeling Cable Crunches', muscle: 'Abs & Core', equip: 'Full Gym', sets: '3 × 12–15', rest: '60s', tempo: '2-1-2-0', cue: 'Lock hips stationary; curl ribcage down toward pelvis.', mistake: 'Sitting hips back onto heels.' },
+      { name: 'Ab Wheel Rollouts', muscle: 'Abs & Core', equip: 'Bodyweight Only', sets: '3 × 10–12', rest: '60s', tempo: '3-1-1-0', cue: 'Tuck pelvis under; never let lower back sag.', mistake: 'Hyperextending the lower spine on extension.' },
+      { name: 'Decline Weighted Sit-Ups', muscle: 'Abs & Core', equip: 'Full Gym', sets: '3 × 12–15', rest: '60s', tempo: '3-0-1-0', cue: 'Hold weight across chest; lower slowly for 3 seconds.', mistake: 'Yanking head forward or rushing the descent.' },
+      { name: 'Bicycle Crunches', muscle: 'Abs & Core', equip: 'Bodyweight Only', sets: '3 × 20 / side', rest: '45s', tempo: 'Slow', cue: 'Deliberate rotation bringing shoulder toward opposite knee.', mistake: 'Pulling on neck or pedaling too fast.' },
+      { name: 'Reverse Crunches', muscle: 'Abs & Core', equip: 'Bodyweight Only', sets: '3 × 15', rest: '45s', tempo: '2-1-2-0', cue: 'Press lower back into floor and lift hips upward.', mistake: 'Using leg swing to bounce off the mat.' },
+      { name: 'Weighted Russian Twists', muscle: 'Abs & Core', equip: 'Home Dumbbells', sets: '3 × 20 total', rest: '45s', tempo: 'Controlled', cue: 'Lean back 45° and rotate through the ribcage.', mistake: 'Only moving arms while torso stays still.' },
+      { name: 'Forearm Plank', muscle: 'Abs & Core', equip: 'Bodyweight Only', sets: '3 × 60 sec', rest: '45s', tempo: 'Hold', cue: 'Squeeze glutes, quads, and abs maximally.', mistake: 'Letting hips sag or piking too high.' },
+      { name: 'Dead Bug', muscle: 'Abs & Core', equip: 'Bodyweight Only', sets: '3 × 12 / side', rest: '45s', tempo: '3-1-2-0', cue: 'Keep lower back glued flat to the floor the entire rep.', mistake: 'Arching the lower back when extending legs.' },
+      { name: 'Mountain Climbers', muscle: 'Cardio & HIIT', equip: 'Bodyweight Only', sets: '3 × 40s', rest: '30s', tempo: 'Fast', cue: 'Keep shoulders over wrists and drive knees to chest.', mistake: 'Bouncing hips up into the air.' },
+      { name: '30s / 60s HIIT Sprints', muscle: 'Cardio & HIIT', equip: 'Bodyweight Only', sets: '10 Rounds', rest: '60s walk', tempo: 'All-out', cue: '30s hard sprint followed by 60s slow recovery walk.', mistake: 'Starting too slow or skipping recovery intervals.' },
+      { name: 'Incline Treadmill Walk', muscle: 'Cardio & HIIT', equip: 'Full Gym', sets: '25 Minutes', rest: 'None', tempo: 'Steady', cue: '10–12% incline at 3.0–3.5 mph; do not hold handrails.', mistake: 'Leaning back and hanging on the console.' }
+    ];
+
     function getExercisePhotoHTML(ex, heightClass = 'h-48', showOverlay = true) {
       const url = EXERCISE_PHOTOS[ex.name] || `https://placehold.co/600x400/EFF6FF/1D4ED8?text=${encodeURIComponent(ex.name)}`;
       return `
         <div class="relative w-full ${heightClass} overflow-hidden bg-blue-50">
-          <img
-            src="${url}"
-            alt="${ex.name} human form example"
-            loading="lazy"
-            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-            onerror="this.onerror=null; this.src='${FALLBACK_PHOTO}';"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/55 via-blue-900/10 to-transparent pointer-events-none"></div>
-          ${showOverlay ? `
-          <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-blue-600/90 text-white backdrop-blur-sm shadow-sm">${ex.muscle}</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/90 text-blue-800 backdrop-blur-sm shadow-sm">${ex.equip}</span>
-          </div>` : ''}
-        </div>`;
+          <img src="${url}" alt="${ex.name}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${FALLBACK_PHOTO}';" />
+          ${showOverlay ? `<span class="absolute top-2 left-2 text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-white/90 text-blue-700 border border-blue-200 shadow-sm">${ex.muscle}</span>` : ''}
+        </div>
+      `;
     }
 
-    // ==================== 32 EXERCISES ====================
-    const EXERCISES = [
-      // Legs (5)
-      { name: 'Barbell Back Squats', muscle: 'Legs', equip: 'Full Gym', pose: 'back_squat', sets: '4 × 8–10', rest: '120s', tempo: '3-0-1', cue: 'Brace core hard, squat to parallel with barbell across upper traps, heels planted firmly.', mistake: 'Heels lifting, lower back rounding, or knees caving inward.' },
-      { name: 'Romanian Deadlifts (RDL)', muscle: 'Legs', equip: 'Home Dumbbells', pose: 'rdl', sets: '3 × 10–12', rest: '90s', tempo: '3-1-1', cue: 'Hinge hips straight back with soft knees and flat neutral spine until deep hamstring stretch.', mistake: 'Rounding lower back or drifting barbell away from shins.' },
-      { name: 'Bulgarian Split Squats', muscle: 'Legs', equip: 'Home Dumbbells', pose: 'bulgarian_split', sets: '3 × 10 / leg', rest: '75s', tempo: '2-1-1', cue: 'Rear foot elevated on bench pad behind you; drop back knee straight toward the floor.', mistake: 'Standing too close to bench or letting front knee shoot past toes.' },
-      { name: 'Walking Lunges', muscle: 'Legs', equip: 'Bodyweight Only', pose: 'bulgarian_split', sets: '3 × 12 / leg', rest: '75s', tempo: '2-0-1', cue: 'Dynamic forward stride with front knee at 90°, rear knee hovering above floor.', mistake: 'Slamming back knee onto the floor or leaning torso forward.' },
-      { name: 'Goblet Squats', muscle: 'Legs', equip: 'Home Dumbbells', pose: 'back_squat', sets: '3 × 12–15', rest: '60s', tempo: '3-1-1', cue: 'Wide squat stance holding a heavy dumbbell vertically at sternum with elbows tucked.', mistake: 'Letting chest collapse forward.' },
-      // Abs & Core (10)
-      { name: 'Hanging Leg Raises', muscle: 'Abs & Core', equip: 'Full Gym', pose: 'hang_raise', sets: '3 × 12–15', rest: '60s', tempo: '2-1-2', cue: 'Curl pelvis upward toward ribs instead of swinging legs.', mistake: 'Using hip-swing momentum.' },
-      { name: 'Kneeling Cable Crunches', muscle: 'Abs & Core', equip: 'Full Gym', pose: 'plank', sets: '3 × 12–15', rest: '60s', tempo: '2-1-2', cue: 'Lock hips stationary and crunch ribcage down toward floor.', mistake: 'Sitting hips back toward heels.' },
-      { name: 'Ab Wheel Rollouts', muscle: 'Abs & Core', equip: 'Home Dumbbells', pose: 'plank', sets: '3 × 10–12', rest: '60s', tempo: '3-1-1', cue: 'Tuck pelvis and keep glutes squeezed as you extend forward.', mistake: 'Lower back sagging toward floor.' },
-      { name: 'Decline Weighted Sit-Ups', muscle: 'Abs & Core', equip: 'Full Gym', pose: 'hang_raise', sets: '3 × 12–15', rest: '60s', tempo: '3-0-1', cue: 'Hold weight plate against chest; lower smoothly for 3 seconds.', mistake: 'Pulling on neck.' },
-      { name: 'Bicycle Crunches', muscle: 'Abs & Core', equip: 'Bodyweight Only', pose: 'hang_raise', sets: '3 × 20 / side', rest: '45s', tempo: '2-1-2', cue: 'Slow rotation bringing shoulder to opposite knee.', mistake: 'Rushing side to side.' },
-      { name: 'Reverse Crunches', muscle: 'Abs & Core', equip: 'Bodyweight Only', pose: 'hang_raise', sets: '3 × 15', rest: '45s', tempo: '2-1-2', cue: 'Press lower back flat and curl tailbone off the mat.', mistake: 'Kicking feet upward.' },
-      { name: 'Weighted Russian Twists', muscle: 'Abs & Core', equip: 'Home Dumbbells', pose: 'default', sets: '3 × 20 total', rest: '45s', tempo: '1-1-1', cue: 'Lean back 45° and rotate entire ribcage side to side.', mistake: 'Moving only hands.' },
-      { name: 'Forearm Plank', muscle: 'Abs & Core', equip: 'Bodyweight Only', pose: 'plank', sets: '3 × 60 sec', rest: '60s', tempo: 'Hold', cue: 'Squeeze glutes, quads, and abs maximally with neutral spine.', mistake: 'Hips sagging toward the floor.' },
-      { name: 'Dead Bug', muscle: 'Abs & Core', equip: 'Bodyweight Only', pose: 'plank', sets: '3 × 10 / side', rest: '45s', tempo: '3-1-2', cue: 'Glue lumbar spine to mat while extending opposite limbs.', mistake: 'Lower back arching.' },
-      { name: 'Mountain Climbers', muscle: 'Abs & Core', equip: 'Bodyweight Only', pose: 'plank', sets: '4 × 40 sec', rest: '45s', tempo: 'Fast', cue: 'Drive knees swiftly toward chest with shoulders over wrists.', mistake: 'Hips bouncing too high.' },
-      // Chest (4)
-      { name: 'Barbell Bench Press', muscle: 'Chest', equip: 'Full Gym', pose: 'default', sets: '4 × 8–10', rest: '90s', tempo: '3-0-1', cue: 'Retract shoulder blades, lower to mid-chest, press explosively.', mistake: 'Flaring elbows to 90°.' },
-      { name: 'Incline Dumbbell Press', muscle: 'Chest', equip: 'Home Dumbbells', pose: 'default', sets: '4 × 8–12', rest: '90s', tempo: '2-1-1', cue: 'Set bench to 30° and press smoothly overhead.', mistake: 'Setting bench angle too steep.' },
-      { name: 'Cable Crossovers', muscle: 'Chest', equip: 'Full Gym', pose: 'default', sets: '3 × 12–15', rest: '60s', tempo: '2-1-2', cue: 'Slight elbow bend; squeeze palms across lower chest.', mistake: 'Turning flye into a press.' },
-      { name: 'Push-Ups', muscle: 'Chest', equip: 'Bodyweight Only', pose: 'plank', sets: '4 × 15–20', rest: '60s', tempo: '2-0-1', cue: 'Rigid straight body line; lower chest cleanly to floor.', mistake: 'Half-reps or sagging hips.' },
-      // Back (5)
-      { name: 'Lat Pulldowns', muscle: 'Back', equip: 'Full Gym', pose: 'default', sets: '4 × 8–12', rest: '90s', tempo: '2-1-2', cue: 'Drive elbows straight down toward hip pockets.', mistake: 'Leaning too far back.' },
-      { name: 'Pull-Ups', muscle: 'Back', equip: 'Bodyweight Only', pose: 'hang_raise', sets: '3 × Max', rest: '90s', tempo: '2-1-1', cue: 'Full dead hang to chin cleanly above the bar.', mistake: 'Kipping legs.' },
-      { name: 'Chest-Supported DB Rows', muscle: 'Back', equip: 'Home Dumbbells', pose: 'rdl', sets: '4 × 10–12', rest: '75s', tempo: '2-1-1', cue: 'Chest flat on incline pad; row toward hip pockets.', mistake: 'Lifting chest off pad.' },
-      { name: 'Seated Cable Rows', muscle: 'Back', equip: 'Full Gym', pose: 'default', sets: '3 × 10–12', rest: '75s', tempo: '2-1-2', cue: 'Upright torso; pull handle to lower sternum.', mistake: 'Rounding shoulders forward.' },
-      { name: 'Conventional Deadlifts', muscle: 'Back', equip: 'Full Gym', pose: 'rdl', sets: '3 × 6–8', rest: '120s', tempo: '2-0-1', cue: 'Engage lats and drive floor away with flat back.', mistake: 'Rounding lumbar spine.' },
-      // Shoulders & Arms (5)
-      { name: 'Seated DB Overhead Press', muscle: 'Shoulders', equip: 'Home Dumbbells', pose: 'default', sets: '3 × 10–12', rest: '75s', tempo: '2-0-1', cue: 'Brace core and press dumbbells smoothly overhead.', mistake: 'Arching lower back.' },
-      { name: 'Dumbbell Lateral Raises', muscle: 'Shoulders', equip: 'Home Dumbbells', pose: 'default', sets: '3 × 15', rest: '60s', tempo: '2-1-2', cue: 'Lead with elbows to shoulder height.', mistake: 'Shrugging traps.' },
-      { name: 'Cable Face Pulls', muscle: 'Shoulders', equip: 'Full Gym', pose: 'default', sets: '3 × 15', rest: '60s', tempo: '2-1-2', cue: 'Pull rope toward forehead with thumbs back.', mistake: 'Too much weight.' },
-      { name: 'Bench Dips (Triceps)', muscle: 'Arms', equip: 'Bodyweight Only', pose: 'bench_dips', sets: '3 × 12–15', rest: '60s', tempo: '2-1-1', cue: 'Keep back close to the bench, elbows tucked straight back, and lower vertically until 90°.', mistake: 'Hunching shoulders forward, drifting hips away from bench, or flaring elbows out wide.' },
-      { name: 'Dumbbell Hammer Curls', muscle: 'Arms', equip: 'Home Dumbbells', pose: 'default', sets: '3 × 12', rest: '60s', tempo: '2-1-2', cue: 'Neutral grip; squeeze biceps and forearms cleanly.', mistake: 'Swinging hips.' },
-      // Cardio & HIIT (3)
-      { name: 'Incline Treadmill Walk', muscle: 'Cardio & HIIT', equip: 'Full Gym', pose: 'default', sets: '25 Mins', rest: 'Steady', tempo: '10–12% inc', cue: 'Brisk 3.0–3.5 mph walk without holding handrails.', mistake: 'Leaning on console.' },
-      { name: '30s / 60s HIIT Sprints', muscle: 'Cardio & HIIT', equip: 'Bodyweight Only', pose: 'default', sets: '10 Rounds', rest: '60s walk', tempo: 'Max Effort', cue: '30s all-out sprint, 60s brisk recovery walk.', mistake: 'Pacing too slowly.' },
-      { name: 'Kettlebell Swings', muscle: 'Cardio & HIIT', equip: 'Home Dumbbells', pose: 'rdl', sets: '4 × 20', rest: '60s', tempo: 'Explosive', cue: 'Crisp hip snap with relaxed straight arms.', mistake: 'Squatting instead of hinging.' }
-    ];
-
-    // ==================== 30 HIGH-PROTEIN RECIPES (8 BAKED INDIAN CHICKEN!) ====================
+    // ==================== 42 GROUPED HIGH-PROTEIN HOME RECIPES ====================
     const RECIPES = [
-      { name: 'Baked Tandoori Chicken Breast', cat: 'Indian Chicken & Baked', kcal: 340, pro: 52, carbs: 6, fats: 10, time: '25 min', ing: '200g chicken breast, 3 tbsp Greek yogurt, 1 tbsp tandoori masala, 1 tsp ginger-garlic paste, lemon juice, smoked paprika, salt.', steps: 'Marinate chicken 20+ min. Bake on parchment-lined tray at 400°F (200°C) for 22–25 min until juicy and charred at edges.' },
-      { name: 'Sheet-Pan Masala Chicken & Veggies', cat: 'Indian Chicken & Baked', kcal: 420, pro: 48, carbs: 26, fats: 12, time: '28 min', ing: '190g cubed chicken breast, 1 cup bell peppers, ½ red onion, zucchini, 1 tsp garam masala, ½ tsp turmeric, ½ tsp cumin, olive oil spray.', steps: 'Toss chicken and veggies with spices and oil spray. Spread on sheet pan; bake at 400°F (200°C) for 22–25 min.' },
-      { name: 'Baked Garlic-Ginger Methi Chicken', cat: 'Indian Chicken & Baked', kcal: 360, pro: 50, carbs: 7, fats: 13, time: '24 min', ing: '200g chicken breast, 2 tbsp low-fat curd, 1 tbsp crushed kasuri methi (fenugreek), 1 tsp minced garlic, ginger, black pepper.', steps: 'Coat chicken evenly in spiced curd marinade. Bake at 400°F (200°C) for 22 min; rest 3 min before slicing.' },
-      { name: 'Baked Lemon-Pepper Ajwain Chicken Strips', cat: 'Indian Chicken & Baked', kcal: 330, pro: 49, carbs: 4, fats: 11, time: '18 min', ing: '200g chicken tenders/strips, ½ tsp ajwain (carom seeds), lemon zest & juice, ½ tsp cracked black pepper, chili flakes, oil spray.', steps: 'Toss strips with ajwain, lemon zest, pepper & oil spray. Bake on wire rack at 425°F (220°C) for 15–18 min until golden.' },
-      { name: 'Oven-Baked Chicken Tikka Skewers', cat: 'Indian Chicken & Baked', kcal: 370, pro: 51, carbs: 9, fats: 13, time: '22 min', ing: '200g cubed chicken breast, 3 tbsp hung curd/Greek yogurt, 1 tbsp tikka masala, ½ onion, ½ capsicum.', steps: 'Thread marinated chicken & veggies onto skewers. Bake at 425°F (220°C) for 16 min, then broil 2–3 min for authentic char.' },
-      { name: 'Healthy Baked Butter-Style Chicken Bowl', cat: 'Indian Chicken & Baked', kcal: 460, pro: 48, carbs: 38, fats: 11, time: '26 min', ing: '190g chicken breast, ½ cup tomato puree, 2 tbsp Greek yogurt, Kashmiri chili, pinch cardamom, ½ cup cooked basmati rice.', steps: 'Bake spiced chicken 20 min at 400°F. Warm tomato puree, cardamom & chili; fold in yogurt & sliced baked chicken over rice.' },
-      { name: 'Baked Mint-Coriander (Hariyali) Chicken', cat: 'Indian Chicken & Baked', kcal: 345, pro: 50, carbs: 6, fats: 11, time: '24 min', ing: '200g chicken breast, handful fresh cilantro & mint, 1 green chili, ginger, 2 tbsp Greek yogurt, ½ tsp chaat masala.', steps: 'Blend herbs, chili, ginger & yogurt into green marinade. Coat chicken and bake at 400°F (200°C) for 22 min.' },
-      { name: 'Baked Achari Chicken Tenders', cat: 'Indian Chicken & Baked', kcal: 350, pro: 49, carbs: 6, fats: 12, time: '20 min', ing: '200g chicken tenders, ½ tsp fennel seeds, mustard seeds, fenugreek, ¼ tsp turmeric, 2 tbsp yogurt, lemon juice.', steps: 'Coarsely crush pickling spices; mix with yogurt & turmeric. Coat tenders and bake at 400°F (200°C) for 18–20 min.' },
-      { name: 'Masala Egg White & Paneer Bhurji Toast', cat: 'Indian Veg + Eggs', kcal: 450, pro: 38, carbs: 36, fats: 16, time: '12 min', ing: '2 whole eggs + 4 whites, 50g crumbled low-fat paneer, ½ onion, ½ tomato, chili, turmeric, cumin, 2 whole-wheat toasts.', steps: 'Sauté cumin, onion, tomato, and chili in 1 tsp oil (2 min). Add paneer & turmeric (1 min). Scramble in beaten eggs and serve over toast.' },
-      { name: 'Moong Dal & Spinach Chilla + Dahi', cat: 'Indian Veg + Eggs', kcal: 440, pro: 34, carbs: 46, fats: 10, time: '15 min', ing: '¾ cup soaked yellow moong dal, spinach, ginger, chili, cumin, 150g plain Greek yogurt.', steps: 'Blend soaked dal, ginger & chili into batter. Stir in spinach & cumin. Cook on hot non-stick tawa 2 min/side; serve with dahi.' },
-      { name: 'High-Protein Masala Oats & Boiled Eggs', cat: 'Indian Veg + Eggs', kcal: 460, pro: 36, carbs: 48, fats: 13, time: '12 min', ing: '½ cup rolled oats, peas & carrots, ½ onion, garam masala, turmeric, 3 boiled eggs (2 whole + 1 white).', steps: 'Sauté onion & veggies with spices. Add oats & 1.25 cups water; simmer 5 min. Top with sliced boiled eggs.' },
-      { name: 'Soya Keema Stuffed Besan Chilla', cat: 'Indian Veg + Eggs', kcal: 450, pro: 40, carbs: 42, fats: 11, time: '18 min', ing: '½ cup besan, ¼ cup boiled soya granules (squeezed dry), ½ onion, chaat masala, chili powder, coriander.', steps: 'Whisk besan batter; spread on hot tawa. Scatter spiced soya granules & onion on half, fold, and crisp both sides.' },
-      { name: 'Tandoori Soya Chunk & Veggie Stir-Fry', cat: 'Indian Veg + Eggs', kcal: 540, pro: 48, carbs: 50, fats: 12, time: '20 min', ing: '65g dry soya chunks, 100g Greek yogurt, 1 tbsp tandoori masala, ginger-garlic, lemon, bell peppers, ½ cup rice.', steps: 'Boil soya chunks 7 min & squeeze dry. Toss in yogurt, masala & lemon. Pan-sear or air-fry 8–10 min; serve over rice.' },
-      { name: 'Quick Palak Paneer & Egg Curry', cat: 'Indian Veg + Eggs', kcal: 550, pro: 46, carbs: 36, fats: 22, time: '20 min', ing: '120g low-fat paneer, 2 boiled eggs, 2 cups pureed spinach, 1 tomato, ginger-garlic, garam masala, 1 roti.', steps: 'Sauté tomato, ginger-garlic & spices. Simmer spinach puree 4 min. Fold in paneer & boiled eggs; serve with 1 roti.' },
-      { name: 'Tofu & Chana Masala Bowl', cat: 'Indian Veg + Eggs', kcal: 540, pro: 42, carbs: 52, fats: 15, time: '18 min', ing: '150g extra-firm tofu, ½ cup boiled chickpeas, ½ cup tomato puree, chana masala, cucumber-tomato salad.', steps: 'Pan-sear tofu cubes until golden. Cook tomato puree & spices 4 min, add chickpeas & tofu, simmer 5 min.' },
-      { name: 'Egg Tadka Dal with Jeera Rice', cat: 'Indian Veg + Eggs', kcal: 550, pro: 44, carbs: 56, fats: 14, time: '15 min', ing: '¾ cup cooked toor/masoor dal, 2 whole eggs + 2 whites, onion, tomato, cumin, mustard seeds, ½ cup jeera rice.', steps: 'Scramble eggs & set aside. Temper spices, onion & tomato; simmer dal 3 min and fold in eggs.' },
-      { name: 'Paneer Tikka Kathi Roll', cat: 'Indian Veg + Eggs', kcal: 530, pro: 43, carbs: 44, fats: 18, time: '15 min', ing: '130g low-fat paneer strips, 2 tbsp yogurt, tikka masala, onions, capsicum, 1 whole-wheat wrap, mint chutney.', steps: 'Toss paneer & veggies in yogurt + masala; sear 5–6 min. Wrap tightly with mint chutney.' },
-      { name: 'Rajma & Brown Rice Protein Bowl', cat: 'High-Protein Budget', kcal: 510, pro: 28, carbs: 68, fats: 10, time: '15 min', ing: '1 cup boiled rajma, ½ cup brown rice, tomato puree, ginger-garlic, rajma masala, 100g dahi.', steps: 'Simmer rajma in spiced tomato puree 8 min. Serve over brown rice with chilled dahi.' },
-      { name: 'High-Protein Poha w/ Sprouts & Eggs', cat: 'High-Protein Budget', kcal: 440, pro: 32, carbs: 52, fats: 10, time: '12 min', ing: '1 cup rinsed poha, ½ cup moong sprouts, ½ onion, turmeric, mustard seeds, lemon, 2 boiled eggs.', steps: 'Temper spices, onion & sprouts. Toss in poha & turmeric 2 min; top with sliced boiled eggs.' },
-      { name: 'Paneer Bhurji Whole-Wheat Wrap', cat: 'Pure Veg', kcal: 460, pro: 34, carbs: 40, fats: 17, time: '12 min', ing: '120g low-fat paneer, onion, tomato, chili, turmeric, 1 whole-wheat wrap, mint chutney.', steps: 'Scramble paneer with veggies & spices 4 min; roll in wrap with mint chutney.' },
-      { name: 'Soya Chunks Matar Pulao', cat: 'Pure Veg', kcal: 520, pro: 44, carbs: 58, fats: 9, time: '20 min', ing: '60g boiled soya chunks, ½ cup peas, ½ cup basmati rice, whole spices, 100g raita.', steps: 'Sauté spices, peas & squeezed soya chunks. Toss with cooked rice & cucumber raita.' },
-      { name: 'Roasted Makhana & Greek Yogurt Chaat', cat: 'Pure Veg', kcal: 260, pro: 22, carbs: 28, fats: 5, time: '8 min', ing: '170g Greek yogurt, 1 cup roasted makhana, chaat masala, diced cucumber & pomegranate.', steps: 'Top seasoned cold Greek yogurt with crunchy makhana right before eating.' },
-      { name: 'Tofu Tikka Salad Bowl', cat: 'Pure Veg', kcal: 390, pro: 32, carbs: 24, fats: 16, time: '15 min', ing: '180g extra-firm tofu, tikka masala, mixed greens, bell peppers, cucumber, lemon juice.', steps: 'Air-fry spiced tofu 10 min until crispy; serve over greens with lemon.' },
-      { name: '[Outside] Tandoori Chicken Breast & Salad', cat: 'Omnivore / Halal', kcal: 510, pro: 52, carbs: 28, fats: 16, time: '0 min', ing: '200g pre-cooked tandoori/tikka chicken breast (no cream gravy), 1 roti, kachumber salad.', steps: 'Zero raw chicken cooking at home—buy ready-grilled breast and pair with salad.' },
-      { name: 'Grilled Chicken Quinoa Power Bowl', cat: 'Omnivore / Halal', kcal: 540, pro: 50, carbs: 46, fats: 14, time: '18 min', ing: '190g halal chicken breast, ¾ cup cooked quinoa, roasted broccoli, garlic, lemon.', steps: 'Grill seasoned chicken 6 min/side; slice over quinoa & steamed broccoli.' },
-      { name: 'Turkey / Chicken Lettuce Wraps', cat: 'Omnivore / Halal', kcal: 420, pro: 46, carbs: 16, fats: 18, time: '12 min', ing: '200g lean ground turkey/chicken, ginger-garlic, low-sodium soy sauce, crisp romaine leaves.', steps: 'Brown meat with ginger-garlic & soy sauce 6 min; spoon into chilled lettuce cups.' },
-      { name: 'Masala Salmon & Asparagus Bowl', cat: 'Pescatarian', kcal: 540, pro: 44, carbs: 12, fats: 32, time: '15 min', ing: '190g salmon fillet, turmeric, paprika, garlic, lemon, 1 bunch asparagus.', steps: 'Bake at 400°F for 13–15 min with spices and lemon; serve hot.' },
-      { name: 'Spicy Tofu Scramble', cat: 'Vegan', kcal: 410, pro: 32, carbs: 22, fats: 20, time: '10 min', ing: '200g crumbled tofu, turmeric, black salt, nutritional yeast, spinach, chili.', steps: 'Sauté crumbled tofu with spices & spinach 6 min until golden.' },
-      { name: 'Keto Paneer & Avocado Cucumber Bowl', cat: 'Keto / Low-Carb', kcal: 480, pro: 28, carbs: 10, fats: 36, time: '8 min', ing: '130g paneer cubes, ½ avocado, diced cucumber, olive oil, chaat masala, lemon.', steps: 'Lightly sear paneer, toss with avocado, cucumber & lime dressing.' },
-      { name: 'Protein Berry Overnight Oats', cat: 'High-Protein Budget', kcal: 390, pro: 34, carbs: 46, fats: 7, time: '5 min', ing: '½ cup oats, 1 scoop whey/plant protein, ½ cup almond milk, ¼ cup berries, chia seeds.', steps: 'Mix ingredients in a jar and refrigerate overnight.' }
+      // Indian Spicy & Flavored (also tagged with primary protein group for cross-filtering)
+      { name: 'Baked Tandoori Chicken Breast', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Chicken'], spice: 'Spicy', kcal: 340, pro: 52, carbs: 6, fats: 10, time: '25 min', ing: '200g chicken breast, 3 tbsp Greek yogurt, 1 tbsp tandoori masala, 1 tsp ginger-garlic paste, lemon juice, Kashmiri chili, salt.', steps: 'Marinate chicken 20+ min. Bake on parchment-lined tray at 400°F (200°C) for 22–25 min until juicy and charred.' },
+      { name: 'Spicy Sheet-Pan Masala Chicken & Veggies', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Chicken'], spice: 'Medium-Hot', kcal: 420, pro: 48, carbs: 26, fats: 12, time: '28 min', ing: '190g cubed chicken breast, 1 cup bell peppers, ½ red onion, zucchini, 1 tsp garam masala, ½ tsp turmeric, chili powder, oil spray.', steps: 'Toss chicken and veggies with spices and oil spray. Bake at 400°F (200°C) for 22–25 min.' },
+      { name: 'Oven-Baked Chicken Tikka Skewers', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Chicken'], spice: 'Medium-Hot', kcal: 370, pro: 51, carbs: 9, fats: 13, time: '22 min', ing: '200g cubed chicken breast, 3 tbsp hung curd/Greek yogurt, 1 tbsp tikka masala, ½ onion, ½ capsicum.', steps: 'Thread marinated chicken & veggies onto skewers. Bake at 425°F (220°C) for 16 min, then broil 2 min for char.' },
+      { name: 'Baked Hariyali (Mint-Chili) Chicken', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Chicken'], spice: 'Spicy', kcal: 345, pro: 50, carbs: 6, fats: 11, time: '24 min', ing: '200g chicken breast, fresh cilantro & mint, 2 green chilies, ginger, 2 tbsp Greek yogurt, chaat masala.', steps: 'Blend herbs, chilies, ginger & yogurt. Coat chicken and bake at 400°F (200°C) for 22 min.' },
+      { name: 'Spicy Garlic-Ginger Methi Chicken', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Chicken'], spice: 'Medium', kcal: 360, pro: 50, carbs: 7, fats: 13, time: '24 min', ing: '200g chicken breast, 2 tbsp curd, 1 tbsp crushed kasuri methi, garlic, ginger, black pepper, red chili flakes.', steps: 'Coat chicken in spiced curd marinade. Bake at 400°F (200°C) for 22 min; rest 3 min before slicing.' },
+      { name: 'Baked Achari Chicken Tenders', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Chicken'], spice: 'Tangy-Spicy', kcal: 350, pro: 49, carbs: 6, fats: 12, time: '20 min', ing: '200g chicken tenders, fennel, mustard & fenugreek seeds, turmeric, 2 tbsp yogurt, lemon juice, chili powder.', steps: 'Crush pickling spices, mix with yogurt & lemon. Coat tenders and bake at 400°F (200°C) for 18–20 min.' },
+      { name: 'Spicy Masala Paneer Bhurji Wrap', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Vegetarian'], spice: 'Medium-Hot', kcal: 460, pro: 34, carbs: 40, fats: 17, time: '12 min', ing: '120g low-fat paneer, onion, tomato, 2 green chilies, turmeric, garam masala, 1 whole-wheat wrap, mint chutney.', steps: 'Scramble paneer with veggies & spices 4 min; roll tightly in wrap with mint chutney.' },
+      { name: 'Tandoori Soya Chunk Stir-Fry Bowl', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Vegetarian', 'Vegan'], spice: 'Spicy', kcal: 540, pro: 48, carbs: 50, fats: 12, time: '20 min', ing: '65g dry soya chunks, 100g soy/Greek yogurt, 1 tbsp tandoori masala, ginger-garlic, lemon, bell peppers, ½ cup rice.', steps: 'Boil soya chunks 7 min & squeeze dry. Toss in yogurt & masala; pan-sear or air-fry 8–10 min.' },
+      { name: 'Chana Masala & Crispy Tofu Bowl', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Vegetarian', 'Vegan', 'Budget'], spice: 'Medium-Hot', kcal: 520, pro: 40, carbs: 54, fats: 14, time: '18 min', ing: '150g extra-firm tofu, ½ cup boiled chickpeas, tomato puree, chana masala, green chili, ginger.', steps: 'Pan-sear tofu cubes until golden. Simmer tomato puree & spices 4 min, add chickpeas & tofu, cook 5 min.' },
+      { name: 'Spicy Masala Egg White Bhurji Toast', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Eggs & Dairy', 'Vegetarian'], spice: 'Medium-Hot', kcal: 420, pro: 36, carbs: 34, fats: 13, time: '10 min', ing: '2 whole eggs + 4 whites, ½ onion, ½ tomato, green chili, turmeric, cumin, 2 whole-wheat toasts.', steps: 'Sauté cumin, onion, tomato & chili 2 min. Scramble in beaten eggs and serve hot on toast.' },
+      { name: 'High-Protein Masala Oats & Boiled Eggs', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Eggs & Dairy', 'Budget'], spice: 'Medium', kcal: 460, pro: 36, carbs: 48, fats: 13, time: '12 min', ing: '½ cup rolled oats, peas & carrots, onion, garam masala, turmeric, chili, 3 boiled eggs.', steps: 'Sauté onion & veggies with spices. Add oats & water; simmer 5 min. Top with sliced boiled eggs.' },
+      { name: 'Quick Palak Paneer & Egg Curry', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Eggs & Dairy', 'Vegetarian'], spice: 'Medium', kcal: 550, pro: 46, carbs: 36, fats: 22, time: '20 min', ing: '120g low-fat paneer, 2 boiled eggs, 2 cups pureed spinach, tomato, ginger-garlic, garam masala, 1 roti.', steps: 'Sauté tomato, ginger-garlic & spices. Simmer spinach puree 4 min. Fold in paneer & eggs; serve with roti.' },
+      { name: 'Soya Keema Stuffed Besan Chilla', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Vegetarian', 'Vegan', 'Budget'], spice: 'Spicy', kcal: 450, pro: 40, carbs: 42, fats: 11, time: '18 min', ing: '½ cup besan, ¼ cup boiled soya granules, onion, green chili, chaat masala, chili powder, cilantro.', steps: 'Spread thin besan batter on hot tawa. Scatter spiced soya granules & onion, fold, and crisp both sides.' },
+      { name: 'Egg Tadka Dal with Jeera Rice', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Eggs & Dairy', 'Budget'], spice: 'Medium', kcal: 540, pro: 42, carbs: 56, fats: 13, time: '15 min', ing: '¾ cup cooked toor/masoor dal, 2 whole eggs + 2 whites, onion, tomato, cumin, mustard seeds, ½ cup jeera rice.', steps: 'Scramble eggs. Temper spices, onion & tomato; simmer dal 3 min and fold in eggs.' },
+
+      // Chicken (Global & Classic Home Recipes)
+      { name: 'Grilled Lemon-Herb Chicken Quinoa Bowl', cat: 'Chicken', tags: ['Chicken'], spice: 'Mild', kcal: 510, pro: 50, carbs: 44, fats: 13, time: '18 min', ing: '190g chicken breast, ¾ cup cooked quinoa, roasted broccoli, garlic, lemon juice, olive oil spray.', steps: 'Grill seasoned chicken 6 min/side; slice over warm quinoa and steamed broccoli.' },
+      { name: 'Baked Honey-Garlic Chicken & Broccoli', cat: 'Chicken', tags: ['Chicken'], spice: 'Mild-Sweet', kcal: 470, pro: 48, carbs: 42, fats: 11, time: '22 min', ing: '200g diced chicken breast, 2 cups broccoli florets, 1 tbsp honey, 2 tbsp low-sodium soy sauce, garlic, ginger.', steps: 'Bake chicken & broccoli at 400°F for 18 min; toss in warm honey-garlic glaze.' },
+      { name: 'Air-Fryer Cajun Chicken Breast Strips', cat: 'Chicken', tags: ['Chicken', 'Keto / Low-Carb'], spice: 'Spicy', kcal: 330, pro: 49, carbs: 4, fats: 11, time: '15 min', ing: '200g chicken tenders, 1 tsp Cajun seasoning, smoked paprika, garlic powder, lemon zest.', steps: 'Coat tenders evenly and air-fry at 390°F for 12–14 min flipping halfway.' },
+      { name: 'Chicken & Black Bean Burrito Bowl', cat: 'Chicken', tags: ['Chicken', 'Budget'], spice: 'Medium', kcal: 520, pro: 49, carbs: 50, fats: 12, time: '18 min', ing: '180g grilled chicken, ½ cup black beans, ½ cup brown rice, salsa, corn, shredded lettuce, lime.', steps: 'Layer rice, warm beans, chopped chicken, corn & fresh salsa in a bowl; squeeze lime.' },
+      { name: 'Asian Ground Chicken Lettuce Wraps', cat: 'Chicken', tags: ['Chicken', 'Keto / Low-Carb'], spice: 'Mild-Savory', kcal: 410, pro: 46, carbs: 14, fats: 17, time: '12 min', ing: '200g lean ground chicken, minced ginger-garlic, 1 tbsp low-sodium soy sauce, chili flakes, crisp romaine leaves.', steps: 'Brown chicken with ginger-garlic & soy sauce 6–7 min; spoon into chilled lettuce cups.' },
+      { name: 'Mediterranean Chicken Cucumber Salad', cat: 'Chicken', tags: ['Chicken', 'Keto / Low-Carb'], spice: 'Mild', kcal: 390, pro: 46, carbs: 12, fats: 16, time: '12 min', ing: '190g grilled chicken, cucumber, cherry tomatoes, red onion, 2 tbsp crumbled feta, lemon-oregano dressing.', steps: 'Toss sliced grilled chicken with chopped veggies, feta & lemon dressing.' },
+
+      // Vegetarian
+      { name: 'Moong Dal & Spinach Chilla + Dahi', cat: 'Vegetarian', tags: ['Vegetarian', 'Indian Spicy', 'Budget'], spice: 'Mild-Medium', kcal: 440, pro: 34, carbs: 46, fats: 10, time: '15 min', ing: '¾ cup soaked yellow moong dal, spinach, ginger, chili, cumin, 150g plain Greek yogurt.', steps: 'Blend dal, ginger & chili. Stir in spinach; cook thin pancakes 2 min/side. Serve with dahi.' },
+      { name: 'Soya Chunks Matar Pulao', cat: 'Vegetarian', tags: ['Vegetarian', 'Vegan', 'Budget'], spice: 'Medium', kcal: 520, pro: 44, carbs: 58, fats: 9, time: '20 min', ing: '60g boiled soya chunks, ½ cup green peas, ½ cup basmati rice, whole spices, cumin.', steps: 'Sauté spices, peas & squeezed soya chunks. Fold into cooked rice.' },
+      { name: 'Rajma & Brown Rice Protein Bowl', cat: 'Vegetarian', tags: ['Vegetarian', 'Vegan', 'Budget'], spice: 'Medium', kcal: 510, pro: 28, carbs: 68, fats: 10, time: '15 min', ing: '1 cup boiled rajma (kidney beans), ½ cup brown rice, tomato puree, ginger-garlic, rajma masala.', steps: 'Simmer rajma in spiced tomato puree 8 min. Serve over brown rice.' },
+      { name: 'Roasted Makhana & Greek Yogurt Chaat', cat: 'Vegetarian', tags: ['Vegetarian', 'Eggs & Dairy'], spice: 'Tangy', kcal: 260, pro: 22, carbs: 28, fats: 5, time: '8 min', ing: '170g Greek yogurt, 1 cup roasted makhana, chaat masala, diced cucumber & pomegranate.', steps: 'Top seasoned cold Greek yogurt with crunchy makhana right before eating.' },
+      { name: 'Vegetarian Black Bean & Paneer Tacos', cat: 'Vegetarian', tags: ['Vegetarian'], spice: 'Medium', kcal: 480, pro: 32, carbs: 48, fats: 17, time: '14 min', ing: '100g crumbled paneer, ½ cup black beans, 2 small corn tortillas, salsa, cilantro, lime.', steps: 'Warm seasoned paneer & beans 4 min; load into tortillas with salsa & lime.' },
+      { name: 'High-Protein Cottage Cheese Pasta', cat: 'Vegetarian', tags: ['Vegetarian', 'Eggs & Dairy'], spice: 'Mild', kcal: 490, pro: 36, carbs: 54, fats: 12, time: '15 min', ing: '2 oz chickpea/protein pasta, ½ cup blended low-fat cottage cheese, marinara sauce, basil, garlic.', steps: 'Cook pasta. Blend cottage cheese into warm marinara for a creamy high-protein sauce.' },
+
+      // Vegan
+      { name: 'Spicy Turmeric Tofu Scramble', cat: 'Vegan', tags: ['Vegan', 'Vegetarian', 'Keto / Low-Carb'], spice: 'Medium', kcal: 410, pro: 32, carbs: 22, fats: 20, time: '10 min', ing: '200g crumbled extra-firm tofu, turmeric, black salt, nutritional yeast, spinach, chili flakes.', steps: 'Sauté crumbled tofu with spices and spinach 6–7 min until golden.' },
+      { name: 'Crispy Air-Fryer Tofu Tikka Salad', cat: 'Vegan', tags: ['Vegan', 'Vegetarian', 'Indian Spicy', 'Keto / Low-Carb'], spice: 'Spicy', kcal: 390, pro: 32, carbs: 24, fats: 16, time: '15 min', ing: '180g extra-firm tofu, tikka masala, mixed greens, bell peppers, cucumber, lemon juice.', steps: 'Air-fry spiced tofu 10 min until crispy; serve over greens with lemon.' },
+      { name: 'Vegan Lentil & Quinoa Power Bowl', cat: 'Vegan', tags: ['Vegan', 'Vegetarian', 'Budget'], spice: 'Mild-Savory', kcal: 480, pro: 28, carbs: 64, fats: 11, time: '20 min', ing: '1 cup cooked brown lentils, ½ cup cooked quinoa, roasted sweet potato, tahini-lemon drizzle.', steps: 'Combine warm lentils, quinoa & roasted veggies; finish with tahini drizzle.' },
+      { name: 'High-Protein Edamame & Tempeh Stir-Fry', cat: 'Vegan', tags: ['Vegan', 'Vegetarian'], spice: 'Medium-Hot', kcal: 470, pro: 42, carbs: 32, fats: 18, time: '15 min', ing: '150g sliced tempeh, ¾ cup shelled edamame, bell peppers, broccoli, low-sodium soy sauce, sriracha.', steps: 'Pan-sear tempeh 5 min; toss in edamame, veggies, soy sauce & sriracha for 5 more min.' },
+      { name: 'Vegan Peanut-Protein Overnight Oats', cat: 'Vegan', tags: ['Vegan', 'Budget'], spice: 'Sweet', kcal: 410, pro: 32, carbs: 46, fats: 10, time: '5 min', ing: '½ cup rolled oats, 1 scoop vegan protein, 1 tbsp powdered peanut butter, soy milk, chia seeds.', steps: 'Mix everything in a jar and refrigerate overnight.' },
+
+      // Eggs & Dairy
+      { name: 'High-Protein Egg White & Spinach Omelette', cat: 'Eggs & Dairy', tags: ['Eggs & Dairy', 'Keto / Low-Carb', 'Vegetarian'], spice: 'Mild', kcal: 310, pro: 38, carbs: 6, fats: 13, time: '8 min', ing: '2 whole eggs + 5 egg whites, 1 cup spinach, diced bell pepper, 30g low-fat mozzarella, black pepper.', steps: 'Sauté veggies 2 min, pour in eggs, fold in cheese, and cook until fluffy.' },
+      { name: 'Greek Yogurt Berry Protein Bowl', cat: 'Eggs & Dairy', tags: ['Eggs & Dairy', 'Vegetarian', 'Budget'], spice: 'Sweet', kcal: 340, pro: 38, carbs: 32, fats: 5, time: '3 min', ing: '200g plain non-fat Greek yogurt, ½ scoop vanilla whey, ½ cup mixed berries, 1 tbsp chia seeds.', steps: 'Stir whey into yogurt until smooth; top with berries & chia.' },
+      { name: 'Cottage Cheese & Boiled Egg Toast', cat: 'Eggs & Dairy', tags: ['Eggs & Dairy', 'Vegetarian'], spice: 'Savory', kcal: 380, pro: 32, carbs: 30, fats: 14, time: '5 min', ing: '2 whole-wheat toasts, ½ cup low-fat cottage cheese, 2 sliced boiled eggs, everything bagel seasoning.', steps: 'Spread cottage cheese on toast, top with sliced eggs & seasoning.' },
+
+      // Seafood
+      { name: 'Masala Baked Salmon & Asparagus', cat: 'Seafood', tags: ['Seafood', 'Indian Spicy', 'Keto / Low-Carb'], spice: 'Medium', kcal: 510, pro: 44, carbs: 10, fats: 30, time: '15 min', ing: '190g salmon fillet, turmeric, smoked paprika, garlic, lemon, 1 bunch asparagus.', steps: 'Bake at 400°F (200°C) for 13–15 min with spices and lemon; serve hot.' },
+      { name: 'Garlic-Chili Shrimp Stir-Fry', cat: 'Seafood', tags: ['Seafood', 'Keto / Low-Carb'], spice: 'Spicy', kcal: 320, pro: 42, carbs: 10, fats: 11, time: '10 min', ing: '200g peeled shrimp, minced garlic, chili flakes, zucchini noodles/broccoli, lemon juice.', steps: 'Sauté garlic & chili 1 min; cook shrimp 3–4 min until pink and toss with veggies.' },
+      { name: 'Spicy Tuna & Avocado Cucumber Bowl', cat: 'Seafood', tags: ['Seafood', 'Keto / Low-Carb', 'Budget'], spice: 'Medium-Hot', kcal: 390, pro: 40, carbs: 8, fats: 21, time: '5 min', ing: '1 large can tuna in water (drained), ½ avocado, diced cucumber, 1 tbsp sriracha-yogurt sauce.', steps: 'Flake tuna, mix with sauce, and serve over avocado and cucumber.' },
+
+      // Budget & Keto extras
+      { name: 'Protein Berry Overnight Oats', cat: 'Budget', tags: ['Budget', 'Vegetarian', 'Eggs & Dairy'], spice: 'Sweet', kcal: 390, pro: 34, carbs: 46, fats: 7, time: '5 min', ing: '½ cup oats, 1 scoop whey/plant protein, ½ cup milk, ¼ cup berries, chia seeds.', steps: 'Mix in a jar and refrigerate overnight for grab-and-go breakfast.' },
+      { name: 'High-Protein Poha w/ Sprouts & Eggs', cat: 'Budget', tags: ['Budget', 'Indian Spicy', 'Eggs & Dairy'], spice: 'Mild-Medium', kcal: 440, pro: 32, carbs: 52, fats: 10, time: '12 min', ing: '1 cup rinsed poha, ½ cup moong sprouts, onion, turmeric, mustard seeds, lemon, 2 boiled eggs.', steps: 'Temper spices, onion & sprouts. Toss in poha 2 min; top with boiled eggs.' },
+      { name: 'Keto Paneer & Avocado Cucumber Bowl', cat: 'Keto / Low-Carb', tags: ['Keto / Low-Carb', 'Vegetarian', 'Indian Spicy'], spice: 'Medium', kcal: 480, pro: 28, carbs: 10, fats: 36, time: '8 min', ing: '130g paneer cubes, ½ avocado, diced cucumber, olive oil, chaat masala, lemon.', steps: 'Lightly sear paneer, toss with avocado, cucumber & lime dressing.' },
+
+      // Extra High-Protein Paneer Recipes (Home-Cooked)
+      { name: 'Air-Fryer / Baked Paneer Tikka Bites', cat: 'Vegetarian', tags: ['Vegetarian', 'Indian Spicy', 'Keto / Low-Carb'], spice: 'Spicy', kcal: 360, pro: 30, carbs: 8, fats: 22, time: '18 min', ing: '150g low-fat paneer cubes, 3 tbsp Greek yogurt, 1 tbsp tikka masala, ginger-garlic paste, bell peppers, onion, lemon.', steps: 'Marinate paneer & veggies 15 min. Air-fry at 390°F (200°C) for 10–12 min until lightly charred; squeeze lemon.' },
+      { name: 'High-Protein Kadai Paneer (Low Oil)', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Vegetarian', 'Keto / Low-Carb'], spice: 'Spicy', kcal: 410, pro: 31, carbs: 16, fats: 24, time: '20 min', ing: '150g low-fat paneer, ½ cup diced bell peppers & onion, ½ cup tomato puree, crushed coriander & red chili, garam masala.', steps: 'Dry-roast coriander & chili; sauté veggies 3 min, simmer tomato puree 5 min, fold in paneer and cook 3 min.' },
+      { name: 'High-Protein Matar Paneer Bowl', cat: 'Vegetarian', tags: ['Vegetarian', 'Indian Spicy', 'Budget'], spice: 'Medium', kcal: 450, pro: 32, carbs: 36, fats: 19, time: '20 min', ing: '140g low-fat paneer, ½ cup green peas, ½ cup tomato-onion puree, turmeric, cumin, garam masala, ½ cup jeera rice.', steps: 'Cook spiced tomato-onion base 5 min. Add peas & paneer with ¼ cup water; simmer 6 min and serve over rice.' },
+      { name: 'Spicy Chili Paneer Dry (Indo-Chinese)', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Vegetarian'], spice: 'Hot', kcal: 420, pro: 30, carbs: 24, fats: 22, time: '15 min', ing: '150g paneer cubes, 1 tbsp low-sodium soy sauce, 1 tsp chili sauce, garlic, green chili, bell peppers, spring onion.', steps: 'Pan-sear paneer on high heat until golden. Toss garlic, chili, peppers & sauces 2 min; fold in paneer.' },
+      { name: 'Paneer & Moong Sprouts Protein Salad', cat: 'Vegetarian', tags: ['Vegetarian', 'Budget', 'Keto / Low-Carb'], spice: 'Tangy', kcal: 350, pro: 32, carbs: 22, fats: 14, time: '8 min', ing: '120g lightly seared low-fat paneer, ¾ cup steamed moong sprouts, cucumber, tomato, lemon juice, chaat masala.', steps: 'Toss warm paneer cubes and sprouts with chopped veggies, lemon juice, and chaat masala.' },
+      { name: 'Tandoori Paneer Stuffed Besan Chilla', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Vegetarian', 'Budget'], spice: 'Medium-Hot', kcal: 460, pro: 34, carbs: 38, fats: 18, time: '15 min', ing: '½ cup besan (gram flour), 100g grated low-fat paneer, onion, green chili, chaat masala, cilantro, mint chutney.', steps: 'Spread thin besan batter on hot tawa. Top with spiced grated paneer & onion, fold, and crisp both sides.' },
+      { name: 'Creamy Light Paneer Butter Masala (Yogurt Base)', cat: 'Indian Spicy', tags: ['Indian Spicy', 'Vegetarian'], spice: 'Mild-Medium', kcal: 470, pro: 33, carbs: 26, fats: 25, time: '22 min', ing: '150g low-fat paneer, ½ cup tomato puree, 2 tbsp Greek yogurt, 1 tsp kasuri methi, ginger-garlic, garam masala, 1 roti.', steps: 'Simmer tomato puree & spices 6 min. Whisk in Greek yogurt off heat for creaminess, add paneer, and serve with 1 roti.' }
     ];
 
     const GROCERY_CATEGORIES = {
@@ -682,7 +813,8 @@
       unit: 'imperial', age: 21, gender: 'male',
       ft: 5, in: 9, lbs: 183, cm: 175, kg: 83,
       activity: 1.55, exp: 'intermediate', equip: 'gym',
-      diet: 'indian_veg_eggs', checklistPhase: 1,
+      diet: 'all', activePhase: 1, checklistPhase: 1,
+      bodyGoal: 'defined', focusMuscle: 'Abs & Core',
       checks: {}, groceryChecks: {}
     };
 
@@ -767,8 +899,10 @@
 
       const eqName = state.equip === 'gym' ? 'Full Gym' : (state.equip === 'dumbbells' ? 'Home Dumbbells' : 'Bodyweight Only');
       const expName = state.exp.charAt(0).toUpperCase() + state.exp.slice(1);
-      document.getElementById('planExpLabel').textContent = expName;
-      document.getElementById('planEquipLabel').textContent = eqName;
+      const planExpLabel = document.getElementById('planExpLabel');
+      if (planExpLabel) planExpLabel.textContent = expName;
+      const planEquipLabel = document.getElementById('planEquipLabel');
+      if (planEquipLabel) planEquipLabel.textContent = eqName;
       document.getElementById('goalSummaryBanner').textContent =
         `Mode: ${m.goalMode} (BMI ${m.bmi.toFixed(1)}). Your PAKK21 90-day plan targets ${m.cutCals.toLocaleString()} kcal/day (${m.pro}g protein) with an ${expName}-level ${eqName} split and "${DIET_LABELS[state.diet]}" nutrition. Hit ${m.waterL}L water and ${m.steps} steps daily.`;
 
@@ -785,8 +919,52 @@
       renderPhases(expName, eqName, m);
       populateSplitDayFilter();
       renderWorkouts();
+      renderWorkoutFuel();
+      renderTrainingGuide(expName, eqName);
       renderRecipes();
+      renderGroceryList();
       renderChecklist();
+      renderQuizState();
+    }
+
+    function renderQuizState() {
+      const goalLabels = {
+        lean: 'Lean & Shredded',
+        muscular: 'Muscular & Broad',
+        defined: 'Toned & Defined',
+        athletic: 'Athletic Power'
+      };
+      const goalTips = {
+        lean: 'Keep your calorie deficit steady, hit 10k+ daily steps, and use shorter 45–60s rest periods to burn maximum fat while keeping lines sharp.',
+        muscular: 'Focus on progressive overload (adding 1–2 reps or 2.5–5 lbs every 1–2 weeks) with slower 2–3s lowering and high daily protein to build fuller muscle.',
+        defined: 'Pair controlled moderate-to-high reps (10–15) with strict form and direct isolation work so muscles look sculpted without losing strength.',
+        athletic: 'Prioritize explosive compound lifts, strong core bracing, and HIIT conditioning for a powerful, well-rounded physique.'
+      };
+
+      const g = state.bodyGoal || 'defined';
+      const fm = state.focusMuscle || 'Abs & Core';
+
+      document.querySelectorAll('.quiz-goal-btn').forEach(btn => {
+        const active = btn.dataset.goal === g;
+        btn.className = active
+          ? 'quiz-goal-btn py-2 px-2.5 rounded-xl text-xs font-bold border border-indigo-600 bg-indigo-50 text-indigo-700 transition'
+          : 'quiz-goal-btn py-2 px-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-300 transition';
+      });
+      document.querySelectorAll('.quiz-muscle-btn').forEach(btn => {
+        const active = btn.dataset.muscle === fm;
+        btn.className = active
+          ? 'quiz-muscle-btn py-2 px-2 rounded-xl text-xs font-bold border border-indigo-600 bg-indigo-50 text-indigo-700 transition'
+          : 'quiz-muscle-btn py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-300 transition';
+      });
+
+      const badge = document.getElementById('quizFocusBadge');
+      if (badge) badge.textContent = `${goalLabels[g]} • ${fm}`;
+
+      const topExercises = EXERCISES.filter(e => e.muscle === fm).slice(0, 3).map(e => `<strong>${e.name}</strong>`).join(', ');
+      const box = document.getElementById('quizResultBox');
+      if (box) {
+        box.innerHTML = `<strong class="text-indigo-800 block mb-1">Your Personalized Focus: ${goalLabels[g]} (${fm})</strong>${goalTips[g]} Top moves to prioritize: ${topExercises || fm}.`;
+      }
     }
 
     const WEEKLY_SPLIT_EXERCISES = {
@@ -813,6 +991,7 @@
 
     function populateSplitDayFilter() {
       const sel = document.getElementById('filterSplitDay');
+      if (!sel) return;
       const prev = sel.value;
       const days = Object.keys(WEEKLY_SPLIT_EXERCISES[state.exp] || WEEKLY_SPLIT_EXERCISES.intermediate);
       sel.innerHTML = `<option value="all">All Days (Full Library)</option>` + days.map(d => `<option value="${d}">${d}</option>`).join('');
@@ -820,61 +999,170 @@
     }
     function renderPhases(expName, eqName, m) {
       const targetText = m ? `${m.cutCals.toLocaleString()} kcal • ${m.pro}g P • ${m.steps} steps` : '10,000+ daily steps baseline';
+      const activeP = state.activePhase || 1;
       const phases = [
-        { tag: 'Phase 1', days: 'Days 1–30', title: `Foundation (${m ? m.goalMode : 'Calibration'})`, badge: 'bg-sky-100 text-sky-700', desc: `Master form on your ${eqName} exercises and lock in consistent calorie & protein intake.`, list: [`Target: ${targetText}`, 'Direct core training 2× / week', `Hydration: ${m ? m.waterL : '3.5'}L water / day`] },
-        { tag: 'Phase 2', days: 'Days 31–60', title: 'Definition & Progressive Overload', badge: 'bg-blue-100 text-blue-700', desc: `Add weight/reps on ${eqName} core work and layer in 30s/60s HIIT finishers for ${m && m.bmi < 18.5 ? 'lean conditioning' : 'accelerated fat loss'}.`, list: ['Progressive overload every 1–2 wks', 'Weighted core 3× / week', 'HIIT sprints 1–2× / week'] },
-        { tag: 'Phase 3', days: 'Days 61–90', title: 'Peak Cut & Detail Polish', badge: 'bg-indigo-100 text-indigo-700', desc: 'Sharpen lower-ab and oblique lines with high-output core circuits, hydration, and sleep.', list: ['3-round metabolic core circuits', `${m ? m.waterL : '3.5'}L+ daily water & low bloat`, '7–8 hrs nightly sleep'] }
+        {
+          id: 1, tag: 'Phase 1', days: 'Days 1–30', title: `Foundation (${m ? m.goalMode : 'Calibration'})`, badge: 'bg-sky-100 text-sky-700',
+          desc: `Master form on your ${eqName} exercises and lock in consistent calorie & protein intake.`,
+          list: [`Target: ${targetText}`, 'Direct core training 2× / week', `Hydration: ${m ? m.waterL : '3.5'}L water / day`],
+          actions: [
+            `Hit ${m ? m.cutCals.toLocaleString() : '2,250'} kcal and ${m ? m.pro : '165'}g protein every single day to build momentum.`,
+            `Use lighter weights on your ${eqName} split to master full range of motion and slow 2–3s lowering.`,
+            'Do direct core work 2×/week and focus on bracing your abs before every squat, press, or row.',
+            `Walk ${m ? m.steps : '10,500'} steps daily—this drives steady fat loss without extra soreness.`
+          ]
+        },
+        {
+          id: 2, tag: 'Phase 2', days: 'Days 31–60', title: 'Definition & Progressive Overload', badge: 'bg-blue-100 text-blue-700',
+          desc: `Add weight/reps on ${eqName} core work and layer in 30s/60s HIIT finishers for ${m && m.bmi < 18.5 ? 'lean conditioning' : 'accelerated fat loss'}.`,
+          list: ['Progressive overload every 1–2 wks', 'Weighted core 3× / week', 'HIIT sprints 1–2× / week'],
+          actions: [
+            'Add 1–2 extra reps or 2.5–5 lbs to your main compound lifts every 1–2 weeks.',
+            'Move core training to 3×/week and add resistance (cable crunches, weighted sit-ups, hanging leg raises).',
+            'Layer in 1–2 HIIT sessions (30s sprint / 60s walk × 10 rounds) after lower-body days.',
+            'Keep protein locked in to protect lean muscle as midsection fat drops.'
+          ]
+        },
+        {
+          id: 3, tag: 'Phase 3', days: 'Days 61–90', title: 'Peak Cut & Detail Polish', badge: 'bg-indigo-100 text-indigo-700',
+          desc: 'Sharpen lower-ab and oblique lines with high-output core circuits, hydration, and sleep.',
+          list: ['3-round metabolic core circuits', `${m ? m.waterL : '3.5'}L+ daily water & low bloat`, '7–8 hrs nightly sleep'],
+          actions: [
+            'Run the 3-round metabolic core circuit (Bicycle, Reverse Crunch, Russian Twist, Plank) with 60s rest.',
+            `Drink ${m ? m.waterL : '3.5'}L+ water daily and trim excess sodium/processed snacks to minimize bloating.`,
+            'Protect 7–9 hours of nightly sleep to keep cortisol low and reveal sharper abs definition.',
+            'Re-check your BMI and measurements at Day 75 and Day 90 to adjust calories if needed.'
+          ]
+        }
       ];
-      document.getElementById('phasesContainer').innerHTML = phases.map(p => `
-        <div class="pakk-card p-5 flex flex-col justify-between space-y-4">
+      const phasesContainer = document.getElementById('phasesContainer');
+      if (phasesContainer) phasesContainer.innerHTML = phases.map(p => {
+        const isSelected = p.id === activeP;
+        return `
+        <div onclick="selectPhase(${p.id})" class="pakk-card p-5 flex flex-col justify-between space-y-4 cursor-pointer transition ${isSelected ? 'ring-2 ring-blue-600 border-blue-600 bg-iceBlue/40 shadow-lg shadow-blue-600/10' : 'hover:border-blue-300'}">
           <div>
-            <div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg ${p.badge}">${p.tag}</span><span class="text-xs font-semibold text-slate-500">${p.days}</span></div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg ${p.badge}">${p.tag}</span>
+              <span class="text-xs font-semibold ${isSelected ? 'text-blue-700 font-bold' : 'text-slate-500'}">${isSelected ? '✓ Active • ' : ''}${p.days}</span>
+            </div>
             <h3 class="text-base font-extrabold text-slate-900 mt-3">${p.title}</h3>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${p.desc}</p>
           </div>
           <ul class="space-y-1.5 text-xs text-slate-700 border-t border-slate-100 pt-3">
             ${p.list.map(i => `<li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span>${i}</li>`).join('')}
           </ul>
-        </div>`).join('');
+          <button type="button" class="w-full py-2 rounded-xl text-xs font-bold transition ${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-700'}">
+            ${isSelected ? `Viewing ${p.tag} Guide` : `Select ${p.tag}`}
+          </button>
+        </div>`;
+      }).join('');
+
+      const selPhase = phases.find(p => p.id === activeP) || phases[0];
+      const detailEl = document.getElementById('activePhaseDetail');
+      if (detailEl) {
+        const splitDays = Object.keys(WEEKLY_SPLIT_EXERCISES[state.exp] || WEEKLY_SPLIT_EXERCISES.intermediate);
+        detailEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">Selected: ${selPhase.tag} (${selPhase.days})</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-slate-900">What to Do Right Now in ${selPhase.tag}</h4>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-blue-700 border border-blue-200">${expName} • ${eqName}</span>
+          </div>
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-slate-700">
+            ${selPhase.actions.map((a, i) => `<li class="p-3 rounded-xl bg-white border border-blue-100 flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span><span>${a}</span></li>`).join('')}
+          </ul>
+          <div class="pt-2 border-t border-blue-200/70">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-2">Jump to a ${expName} Split Day:</p>
+            <div class="flex flex-wrap gap-2">
+              ${splitDays.map(d => `<button type="button" onclick="openSplitDay('${d.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white hover:bg-blue-600 hover:text-white text-blue-700 border border-blue-200 transition shadow-sm">${d}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      }
 
       const splits = {
         beginner: [
-          ['Monday', 'Full Body A (Squat, Press, Row)', 'Plank & Dead Bug', '10k Steps'],
-          ['Wednesday', 'Full Body B (RDL, Overhead Press, Pull)', 'Reverse Crunches', '20m Incline Walk'],
-          ['Friday', 'Full Body C (Lunges, Incline Press, Arms)', 'Bicycle Crunches', '15m HIIT / Brisk Walk'],
-          ['Tue / Thu / Sat / Sun', 'Active Recovery & Mobility', 'Light Bracing', '10k+ Steps']
+          ['Monday', 'Full Body A (Squat, Press, Row)', 'Plank & Dead Bug', '10k Steps', 'Monday (Full Body A)'],
+          ['Wednesday', 'Full Body B (RDL, Overhead Press, Pull)', 'Reverse Crunches', '20m Incline Walk', 'Wednesday (Full Body B)'],
+          ['Friday', 'Full Body C (Lunges, Incline Press, Arms)', 'Bicycle Crunches', '15m HIIT / Brisk Walk', 'Friday (Full Body C)'],
+          ['Tue / Thu / Sat / Sun', 'Active Recovery & Mobility', 'Light Bracing', '10k+ Steps', '']
         ],
         intermediate: [
-          ['Monday', 'Upper Body Strength', 'Hanging Leg Raises + Cable Crunch', '10k Steps'],
-          ['Tuesday', 'Lower Body Strength', 'Bracing on Squats & RDLs', '15m HIIT (30s/60s)'],
-          ['Wednesday', 'Active Recovery', 'Light Core Mobility', '10–12k Steps'],
-          ['Thursday', 'Push (Chest, Shoulders, Triceps)', 'Ab Wheel + Decline Sit-Ups', '10k Steps'],
-          ['Friday', 'Pull (Back, Rear Delts, Biceps)', 'Weighted Core Bracing', '25m Incline Walk'],
-          ['Saturday', 'Legs & Conditioning', '3-Round Core Circuit', 'Kettlebell Swings']
+          ['Monday', 'Upper Body Strength', 'Hanging Leg Raises + Cable Crunch', '10k Steps', 'Monday (Upper + Weighted Abs)'],
+          ['Tuesday', 'Lower Body Strength', 'Bracing on Squats & RDLs', '15m HIIT (30s/60s)', 'Tuesday (Lower + HIIT)'],
+          ['Wednesday', 'Active Recovery', 'Light Core Mobility', '10–12k Steps', ''],
+          ['Thursday', 'Push (Chest, Shoulders, Triceps)', 'Ab Wheel + Decline Sit-Ups', '10k Steps', 'Thursday (Push + Weighted Abs)'],
+          ['Friday', 'Pull (Back, Rear Delts, Biceps)', 'Weighted Core Bracing', '25m Incline Walk', 'Friday (Pull + Steady Cardio)'],
+          ['Saturday', 'Legs & Conditioning', '3-Round Core Circuit', 'Kettlebell Swings', 'Saturday (Legs + Core Circuit)']
         ],
         advanced: [
-          ['Monday', 'Push Strength (Heavy)', 'Hanging Leg Raises', '15m HIIT'],
-          ['Tuesday', 'Pull Strength (Heavy)', 'Cable Crunches', '20m Incline Walk'],
-          ['Wednesday', 'Legs (Quad Focus)', 'Ab Wheel Rollouts', '11k Steps'],
-          ['Thursday', 'Upper Hypertrophy', 'Russian Twists + Plank', '12k Steps'],
-          ['Friday', 'Legs (Posterior Focus)', 'Reverse Crunches', '25m StairMaster'],
-          ['Saturday', 'Arms, Delts & Core Shred', '3-Round Core Circuit', 'HIIT Finisher']
+          ['Monday', 'Push Strength (Heavy)', 'Hanging Leg Raises', '15m HIIT', 'Monday (Push Strength)'],
+          ['Tuesday', 'Pull Strength (Heavy)', 'Cable Crunches', '20m Incline Walk', 'Tuesday (Pull Strength)'],
+          ['Wednesday', 'Legs (Quad Focus)', 'Ab Wheel Rollouts', '11k Steps', ''],
+          ['Thursday', 'Upper Hypertrophy', 'Russian Twists + Plank', '12k Steps', 'Thursday (Upper Hypertrophy)'],
+          ['Friday', 'Legs (Posterior Focus)', 'Reverse Crunches', '25m StairMaster', 'Friday (Legs Focus)'],
+          ['Saturday', 'Arms, Delts & Core Shred', '3-Round Core Circuit', 'HIIT Finisher', 'Saturday (Core Shred & Conditioning)']
         ]
       };
-      document.getElementById('weeklyScheduleBody').innerHTML = splits[state.exp].map(r => `
-        <tr class="hover:bg-blue-50/40 transition">
-          <td class="py-3 px-3 font-bold text-slate-900">${r[0]}</td>
+      const weeklyScheduleBody = document.getElementById('weeklyScheduleBody');
+      if (weeklyScheduleBody) weeklyScheduleBody.innerHTML = splits[state.exp].map(r => `
+        <tr ${r[4] ? `onclick="openSplitDay('${r[4].replace(/'/g, "\\'")}')" class="hover:bg-blue-50 cursor-pointer transition"` : `class="hover:bg-blue-50/40 transition"`}>
+          <td class="py-3 px-3 font-bold text-slate-900">${r[0]} ${r[4] ? '<span class="text-[10px] text-blue-600 font-semibold ml-1">→</span>' : ''}</td>
           <td class="py-3 px-3 text-slate-700">${r[1]}</td>
           <td class="py-3 px-3 text-blue-700 font-semibold">${r[2]}</td>
           <td class="py-3 px-3 text-slate-500">${r[3]}</td>
         </tr>`).join('');
     }
 
+    window.selectPhase = (phaseNum) => {
+      state.activePhase = phaseNum;
+      state.checklistPhase = phaseNum;
+      saveState();
+      const m = calculateMetrics();
+      const eqName = state.equip === 'gym' ? 'Full Gym' : (state.equip === 'dumbbells' ? 'Home Dumbbells' : 'Bodyweight Only');
+      const expName = state.exp.charAt(0).toUpperCase() + state.exp.slice(1);
+      renderPhases(expName, eqName, m);
+      renderChecklist();
+      showToast(`Phase ${phaseNum} selected!`);
+    };
+
+    window.openSplitDay = (dayName) => {
+      const targetTab = 'workouts';
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        if (b.dataset.tab === targetTab) {
+          b.classList.add('tab-active');
+          b.classList.remove('text-slate-600', 'text-slate-500');
+        } else {
+          b.classList.remove('tab-active');
+          b.classList.add(b.closest('#mobileBottomNav') ? 'text-slate-500' : 'text-slate-600');
+        }
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-workouts').classList.remove('hidden');
+
+      populateSplitDayFilter();
+      const sel = document.getElementById('filterSplitDay');
+      if (sel) sel.value = dayName;
+      const muscleSel = document.getElementById('filterMuscle');
+      if (muscleSel) muscleSel.value = 'all';
+      renderWorkouts();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Showing ${dayName}`);
+    };
+
     function renderWorkouts() {
-      const q = document.getElementById('searchExercise').value.trim().toLowerCase();
-      const fm = document.getElementById('filterMuscle').value;
-      const fe = document.getElementById('filterEquipLib').value;
-      const fd = document.getElementById('filterSplitDay').value;
+      const searchEl = document.getElementById('searchExercise');
+      const muscleEl = document.getElementById('filterMuscle');
+      const equipEl = document.getElementById('filterEquipLib');
+      const splitEl = document.getElementById('filterSplitDay');
+      const countEl = document.getElementById('exerciseCountLabel');
+      const gridEl = document.getElementById('workoutGrid');
+
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const fm = muscleEl ? muscleEl.value : 'all';
+      const fe = equipEl ? equipEl.value : 'all';
+      const fd = splitEl ? splitEl.value : 'all';
       const dayList = fd !== 'all' ? (WEEKLY_SPLIT_EXERCISES[state.exp]?.[fd] || []) : null;
 
       const filtered = EXERCISES.filter(e =>
@@ -883,8 +1171,8 @@
         (!dayList || dayList.includes(e.name)) &&
         (!q || e.name.toLowerCase().includes(q) || e.muscle.toLowerCase().includes(q))
       );
-      document.getElementById('exerciseCountLabel').textContent = filtered.length;
-      document.getElementById('workoutGrid').innerHTML = filtered.map((e) => `
+      if (countEl) countEl.textContent = filtered.length;
+      if (gridEl) gridEl.innerHTML = filtered.map((e) => `
         <article onclick="openExerciseModalByName('${e.name.replace(/'/g, "\\'")}')" class="pakk-card pakk-card-hover overflow-hidden cursor-pointer group flex flex-col">
           <div class="border-b border-blue-100">
             ${getExercisePhotoHTML(e, 'h-44', true)}
@@ -912,102 +1200,287 @@
             </div>
           </div>
         </article>`).join('') || `<p class="col-span-full text-center text-sm text-slate-500 py-10">No exercises match your filters.</p>`;
+      renderWorkoutFuel();
     }
 
-    window.openExerciseModalByName = function(name) {
-      const ex = EXERCISES.find(e => e.name === name);
-      if (!ex) return;
-      document.getElementById('modalPhotoContainer').innerHTML = getExercisePhotoHTML(ex, 'h-64', false);
-      document.getElementById('modalMuscle').textContent = ex.muscle;
-      document.getElementById('modalEquip').textContent = ex.equip;
-      document.getElementById('modalTitle').textContent = ex.name;
-      document.getElementById('modalSets').textContent = ex.sets;
-      document.getElementById('modalRest').textContent = ex.rest;
-      document.getElementById('modalTempo').textContent = ex.tempo;
-      document.getElementById('modalCue').textContent = ex.cue;
-      document.getElementById('modalMistake').textContent = ex.mistake;
-      document.getElementById('modalYoutubeLink').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.name + ' proper form tutorial')}`;
-      document.getElementById('exerciseModal').classList.remove('hidden');
-    };
+    function renderWorkoutFuel() {
+      const panel = document.getElementById('workoutFuelPanel');
+      if (!panel) return;
+
+      const fd = document.getElementById('filterSplitDay')?.value || 'all';
+      const dietCat = DIET_TO_RECIPE_CAT[state.diet] || 'all';
+      const pool = RECIPES.filter(r =>
+        dietCat === 'all' || r.cat === dietCat || (Array.isArray(r.tags) && r.tags.includes(dietCat))
+      );
+      const sourcePool = pool.length >= 2 ? pool : RECIPES;
+
+      // Pick deterministic post-workout recipe based on selected workout day
+      let dayHash = 0;
+      for (let i = 0; i < fd.length; i++) dayHash += fd.charCodeAt(i);
+      const postRecipe = sourcePool.slice().sort((a, b) => b.pro - a.pro)[dayHash % Math.min(sourcePool.length, 6)];
+
+      const isHeavyDay = /Lower|Legs|Push|Pull|Strength/i.test(fd);
+      const preOptions = isHeavyDay
+        ? [
+            { title: '1 Medium Banana + 1 Scoop Whey (or Greek Yogurt)', note: 'Fast carbs + protein 45–60 min before heavy lifts.' },
+            { title: '½ Cup Oats + Honey + Black Coffee', note: 'Steady glycogen fuel for strength & HIIT sessions.' },
+            { title: '2 Rice Cakes + 1 tbsp Peanut Butter + Apple Slices', note: 'Light, easy-to-digest pre-workout crunch.' }
+          ]
+        : [
+            { title: '1 Apple or Orange + 2 Boiled Egg Whites', note: 'Quick light energy with zero stomach heaviness.' },
+            { title: '1 Cup Watermelon or Berries + 150g Greek Yogurt', note: 'Hydrating fruit carbs before core & cardio work.' },
+            { title: '1 Whole-Wheat Toast + Banana Slices & Cinnamon', note: 'Simple 30–45 min pre-gym fuel.' }
+          ];
+      const prePick = preOptions[dayHash % preOptions.length];
+
+      const anytimeSnacks = [
+        '🍎 Apple or Pear with Cinnamon (~95 kcal)',
+        '🥒 Cucumber, Tomato & Chaat Masala Bowl (~45 kcal)',
+        '🥛 150g Non-Fat Greek Yogurt + Berries (~130 kcal)',
+        '🍿 1 Cup Roasted Makhana / Fox Nuts (~110 kcal)',
+        '🥚 2 Boiled Eggs w/ Black Pepper (~140 kcal)',
+        '🍊 1 Orange or Guava + 10 Almonds (~130 kcal)'
+      ];
+
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Smart Workout Nutrition</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              Fuel Guide ${fd !== 'all' ? `for <span class="text-blue-700">${fd}</span>` : 'for Today’s Workout'}
+            </h3>
+          </div>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-emerald-700 border border-emerald-200">${DIET_LABELS[state.diet] || 'All Diet Styles'}</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-white border border-emerald-200/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase text-amber-600">⚡ Pre-Workout (45–60 min before)</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">${isHeavyDay ? 'High Energy' : 'Light & Fast'}</span>
+            </div>
+            <p class="text-sm font-extrabold text-slate-900">${prePick.title}</p>
+            <p class="text-xs text-slate-600">${prePick.note}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white border border-emerald-200/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase text-blue-600">💪 Post-Workout Recovery Meal</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">${postRecipe.pro}g Pro • ${postRecipe.kcal} kcal</span>
+            </div>
+            <p class="text-sm font-extrabold text-slate-900">${postRecipe.name}</p>
+            <p class="text-xs text-slate-600">${postRecipe.ing}</p>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-emerald-200/70">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-2">Hungry Anytime? Quick Low-Calorie Fruits &amp; Snacks:</p>
+          <div class="flex flex-wrap gap-2">
+            ${anytimeSnacks.map(s => `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white text-slate-700 border border-emerald-200">${s}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTrainingGuide(expName, eqName) {
+      const guideExp = document.getElementById('guideExpLabel');
+      const guideEquip = document.getElementById('guideEquipLabel');
+      if (guideExp) guideExp.textContent = expName;
+      if (guideEquip) guideEquip.textContent = eqName;
+
+      const warmups = {
+        beginner: [
+          { title: 'Light Pulse Raiser (3 min)', desc: 'Brisk walking, marching in place, or easy stationary bike until lightly warm.' },
+          { title: 'Arm Circles & Shoulder Rolls (1 min)', desc: '10 forward + 10 backward slow controlled circles to open chest and shoulders.' },
+          { title: 'Cat-Cow Spine Mobility (10 reps)', desc: 'Slowly arch and round your back on hands and knees to wake up your core.' },
+          { title: 'Bodyweight Half-Squats & Hip Hinges (2 × 8)', desc: 'Move slowly with zero weight to practice depth and balance.' },
+          { title: 'Practice Set (1 × 10)', desc: 'Before each main exercise, do 1 light set focusing purely on smooth form.' }
+        ],
+        intermediate: [
+          { title: 'Cardio Pulse Raiser (3 min)', desc: 'Incline walk, jump rope, or rowing machine at moderate pace.' },
+          { title: 'World’s Greatest Stretch (5 / side)', desc: 'Opens hips, hamstrings, ankles, and thoracic spine in one flow.' },
+          { title: 'Band Pull-Aparts or Scapular Push-Ups (2 × 12)', desc: 'Stabilizes shoulder blades before pressing or pulling.' },
+          { title: 'Glute Bridges + Dead Bug (2 × 10)', desc: 'Primes glutes and core bracing so your lower back stays protected.' },
+          { title: 'Ramp-Up Sets (2 light sets)', desc: 'Do 50% weight × 8 reps, then 75% weight × 4 reps before working sets.' }
+        ],
+        advanced: [
+          { title: 'Dynamic Pulse & Sweat (4 min)', desc: 'Rowing, assault bike, or jump rope until core temperature is elevated.' },
+          { title: '90/90 Hip Switches & Thoracic Rotations (6 / side)', desc: 'Unlocks deep squat and overhead mobility under heavy loads.' },
+          { title: 'External Rotations & Band Dislocates (2 × 15)', desc: 'Protects rotator cuffs during heavy bench, press, or pull sessions.' },
+          { title: 'Plank-to-Pike + Explosive Pogo Hops (2 × 8)', desc: 'Activates the nervous system (CNS) for crisp power output.' },
+          { title: 'Progressive Ramp-Up (3 sets)', desc: '50% × 6, 70% × 4, 85% × 2 reps with full rest before heavy top sets.' }
+        ]
+      };
+
+      const cooldowns = [
+        { title: 'Cobra / Sphinx Ab Stretch (40s)', desc: 'Lengthens the rectus abdominis and eases hip flexor tightness after core work.' },
+        { title: 'Child’s Pose (45s)', desc: 'Decompresses the lower spine and stretches lats, shoulders, and glutes.' },
+        { title: 'Doorway Chest & Shoulder Stretch (30s / side)', desc: 'Opens tight pecs and resets posture after pressing or desk sitting.' },
+        { title: 'Kneeling Hip Flexor & Quad Stretch (30s / side)', desc: 'Relieves lower-back pull caused by tight hips from squats, lunges, or sitting.' },
+        { title: 'Seated Hamstring & Lower-Back Fold (40s)', desc: 'Gently releases hamstrings and calves—stop at mild tension, never pain.' },
+        { title: 'Supine Spinal Twist (30s / side)', desc: 'Relaxes obliques and mid-back muscles to shift your body into recovery mode.' }
+      ];
+
+      const hypertrophy = [
+        { title: 'Progressive Overload', badge: 'Core Rule', desc: 'Aim to add 1 extra rep or 2.5–5 lbs every 1–2 weeks while keeping form clean.' },
+        { title: 'Control the Negative (2–3s Lowering)', badge: 'Time Under Tension', desc: 'Lowering the weight slowly creates the micro-tears that trigger muscle growth.' },
+        { title: 'Train Near Failure (1–2 Reps in Reserve)', badge: 'Intensity', desc: 'End most working sets feeling like you could do only 1–2 more clean reps.' },
+        { title: 'Beginner Form Priority', badge: state.exp === 'beginner' ? 'Your Focus' : 'Foundation', desc: 'Pause 1 second at the bottom of reps instead of bouncing or using momentum.' }
+      ];
+
+      const recovery = [
+        { title: 'Sleep (7–9 Hours)', badge: '40% of Results', desc: 'Growth hormone peaks during deep sleep. Less than 6 hours raises cortisol and slows fat loss.' },
+        { title: 'Muscle Protein Synthesis (24–48 hrs)', badge: 'Refuel', desc: 'Hit your daily protein target evenly across 3–5 meals to rebuild trained fibers.' },
+        { title: 'Active Recovery Days', badge: 'Reduce Soreness', desc: 'Light walking (8–10k steps) and stretching pump fresh blood into sore muscles.' },
+        { title: 'Normal Soreness vs. Injury', badge: 'Safety', desc: 'Dull, tight soreness (DOMS) peaking at 24–48 hrs is normal. Sharp joint pain means stop and modify.' }
+      ];
+
+      const badge = document.getElementById('warmupDurationBadge');
+      if (badge) badge.textContent = state.exp === 'beginner' ? '6–8 min' : (state.exp === 'intermediate' ? '8–10 min' : '10–12 min');
+
+      const wEl = document.getElementById('warmupList');
+      if (wEl) wEl.innerHTML = (warmups[state.exp] || warmups.intermediate).map(item => `
+        <li class="p-2.5 rounded-xl bg-amber-50/50 border border-amber-100">
+          <strong class="text-slate-900 block">${item.title}</strong>
+          <span class="text-slate-600">${item.desc}</span>
+        </li>`).join('');
+
+      const cEl = document.getElementById('cooldownList');
+      if (cEl) cEl.innerHTML = cooldowns.map(item => `
+        <li class="p-2.5 rounded-xl bg-emerald-50/50 border border-emerald-100">
+          <strong class="text-slate-900 block">${item.title}</strong>
+          <span class="text-slate-600">${item.desc}</span>
+        </li>`).join('');
+
+      const hEl = document.getElementById('hypertrophyList');
+      if (hEl) hEl.innerHTML = hypertrophy.map(item => `
+        <div class="p-3 rounded-xl bg-blue-50/50 border border-blue-100 space-y-1">
+          <div class="flex items-center justify-between">
+            <strong class="text-slate-900">${item.title}</strong>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-white text-blue-700 border border-blue-200">${item.badge}</span>
+          </div>
+          <p class="text-slate-600">${item.desc}</p>
+        </div>`).join('');
+
+      const rEl = document.getElementById('recoveryList');
+      if (rEl) rEl.innerHTML = recovery.map(item => `
+        <div class="p-3 rounded-xl bg-indigo-50/50 border border-indigo-100 space-y-1">
+          <div class="flex items-center justify-between">
+            <strong class="text-slate-900">${item.title}</strong>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-white text-indigo-700 border border-indigo-200">${item.badge}</span>
+          </div>
+          <p class="text-slate-600">${item.desc}</p>
+        </div>`).join('');
+    }
 
     function renderRecipes() {
-      const cat = document.getElementById('filterRecipeCat').value;
-      const list = RECIPES.filter(r => cat === 'all' || r.cat === cat);
-      document.getElementById('recipeCountLabel').textContent = list.length;
-      document.getElementById('recipesGrid').innerHTML = list.map(r => `
-        <details class="pakk-card p-4 open:border-blue-400 transition group">
-          <summary class="list-none cursor-pointer space-y-2">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="font-bold text-blue-600">${r.cat}</span>
-              <span class="text-slate-400 font-semibold">⏱ ${r.time}</span>
-            </div>
-            <h3 class="text-sm font-extrabold text-slate-900 group-hover:text-blue-700 transition">${r.name}</h3>
-            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${r.kcal} kcal</span>
-              <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">${r.pro}g P</span>
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${r.carbs}g C</span>
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${r.fats}g F</span>
-            </div>
-          </summary>
-          <div class="mt-3 pt-3 border-t border-slate-100 text-xs space-y-2 text-slate-600 leading-relaxed">
-            <p><strong class="text-slate-900">Ingredients:</strong> ${r.ing}</p>
-            <p><strong class="text-blue-700">Preparation:</strong> ${r.steps}</p>
-            <a
-              href="https://www.youtube.com/results?search_query=${encodeURIComponent(r.name + ' healthy high protein recipe')}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 mt-2 px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-bold text-[11px] transition"
-            >
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-              Watch Recipe on YouTube
-            </a>
-          </div>
-        </details>`).join('');
+      const grid = document.getElementById('recipesGrid');
+      if (!grid) return;
 
-      document.getElementById('groceryListGrid').innerHTML = Object.entries(GROCERY_CATEGORIES).map(([k, items]) => `
-        <div class="bg-white rounded-xl p-3.5 border border-blue-100 shadow-sm">
-          <h4 class="text-[11px] font-extrabold uppercase text-blue-700 mb-2">${k}</h4>
-          <ul class="space-y-1.5 text-xs text-slate-700">
-            ${items.map((item, i) => {
-              const key = `${k}_${i}`;
-              return `<li class="flex items-center gap-2"><input type="checkbox" class="habit-check" ${state.groceryChecks[key] ? 'checked' : ''} onchange="toggleGrocery('${key}', this.checked)"><span>${item}</span></li>`;
-            }).join('')}
-          </ul>
-        </div>`).join('');
+      const catEl = document.getElementById('filterRecipeCat');
+      const searchEl = document.getElementById('searchRecipe');
+      const selectedCat = catEl ? catEl.value : 'all';
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+      document.querySelectorAll('.rcat-chip').forEach(chip => {
+        const active = chip.dataset.rcat === selectedCat;
+        chip.className = active
+          ? 'rcat-chip px-3 py-1.5 rounded-full text-xs font-bold bg-blue-600 text-white shadow-sm transition'
+          : 'rcat-chip px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition';
+      });
+
+      const filtered = RECIPES.filter(r => {
+        const matchCat = selectedCat === 'all' || r.cat === selectedCat || (Array.isArray(r.tags) && r.tags.includes(selectedCat));
+        const matchQ = !q || r.name.toLowerCase().includes(q) || r.ing.toLowerCase().includes(q) || (r.tags || []).some(t => t.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      const countEl = document.getElementById('recipeCountLabel');
+      if (countEl) countEl.textContent = filtered.length;
+
+      grid.innerHTML = filtered.map(r => `
+        <article class="pakk-card p-4 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">${r.cat}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">${r.spice}</span>
+              <span class="text-[10px] font-semibold text-slate-400 ml-auto">${r.time}</span>
+            </div>
+            <h4 class="text-sm font-extrabold text-slate-900">${r.name}</h4>
+            <div class="grid grid-cols-4 gap-1.5 text-center bg-slate-50 rounded-xl p-2 border border-slate-100 text-[10px]">
+              <div><strong class="block text-slate-900">${r.kcal}</strong><span class="text-slate-400">kcal</span></div>
+              <div><strong class="block text-blue-700">${r.pro}g</strong><span class="text-slate-400">Pro</span></div>
+              <div><strong class="block text-slate-900">${r.carbs}g</strong><span class="text-slate-400">Carb</span></div>
+              <div><strong class="block text-slate-900">${r.fats}g</strong><span class="text-slate-400">Fat</span></div>
+            </div>
+            <p class="text-[11px] text-slate-600"><strong class="text-slate-800">Ingredients:</strong> ${r.ing}</p>
+          </div>
+          <p class="text-[11px] text-slate-600 pt-2 border-t border-slate-100"><strong class="text-slate-800">Steps:</strong> ${r.steps}</p>
+        </article>`).join('') || `<p class="col-span-full text-center text-sm text-slate-500 py-8">No recipes match your filter.</p>`;
     }
 
     window.toggleGrocery = (k, v) => { state.groceryChecks[k] = v; saveState(); };
 
+    function renderGroceryList() {
+      const grid = document.getElementById('groceryGrid');
+      if (!grid) return;
+      grid.innerHTML = Object.entries(GROCERY_CATEGORIES).map(([cat, items]) => `
+        <div class="p-3.5 rounded-xl bg-white border border-blue-100 space-y-2">
+          <h4 class="text-xs font-extrabold text-blue-800 uppercase tracking-wider">${cat}</h4>
+          <ul class="space-y-1.5">
+            ${items.map(item => {
+              const checked = !!state.groceryChecks[item];
+              return `<li class="flex items-center gap-2">
+                <input type="checkbox" class="habit-check" ${checked ? 'checked' : ''} onchange="toggleGrocery('${item.replace(/'/g, "\\'")}', this.checked)">
+                <span class="${checked ? 'line-through text-slate-400' : 'text-slate-700'}">${item}</span>
+              </li>`;
+            }).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
     function renderChecklist() {
       const p = state.checklistPhase, start = (p - 1) * 30 + 1, end = p * 30;
-      let rows = '';
-      for (let d = start; d <= end; d++) {
-        let score = 0;
-        const cells = HABITS.map(h => {
-          const c = !!state.checks[`${d}_${h}`];
-          if (c) score++;
-          return `<td class="py-2.5 px-2 text-center"><input type="checkbox" class="habit-check" ${c ? 'checked' : ''} onchange="toggleCheck(${d}, '${h}', this.checked)"></td>`;
-        }).join('');
-        rows += `<tr class="hover:bg-blue-50/40"><td class="py-2.5 px-2 font-bold text-slate-900">Day ${d}</td>${cells}<td class="py-2.5 px-2 text-right font-bold ${score === 6 ? 'text-blue-600' : 'text-slate-400'}">${score}/6</td></tr>`;
+      const tbody = document.getElementById('checklistTableBody');
+      if (tbody) {
+        let rows = '';
+        for (let d = start; d <= end; d++) {
+          let score = 0;
+          const cells = HABITS.map(h => {
+            const c = !!state.checks[`${d}_${h}`];
+            if (c) score++;
+            return `<td class="py-2.5 px-2 text-center"><input type="checkbox" class="habit-check" ${c ? 'checked' : ''} onchange="toggleCheck(${d}, '${h}', this.checked)"></td>`;
+          }).join('');
+          rows += `<tr class="hover:bg-blue-50/40"><td class="py-2.5 px-2 font-bold text-slate-900">Day ${d}</td>${cells}<td class="py-2.5 px-2 text-right font-bold ${score === 6 ? 'text-blue-600' : 'text-slate-400'}">${score}/6</td></tr>`;
+        }
+        tbody.innerHTML = rows;
       }
-      document.getElementById('checklistTableBody').innerHTML = rows;
 
       const total = Object.values(state.checks).filter(Boolean).length;
       const pct = Math.round((total / 540) * 100);
-      document.getElementById('overallPctText').textContent = `${pct}%`;
-      document.getElementById('navProgressPct').textContent = `${pct}%`;
-      document.getElementById('overallProgressBar').style.width = `${pct}%`;
-      document.getElementById('completedChecksCount').textContent = total;
+      const overallPctText = document.getElementById('overallPctText');
+      if (overallPctText) overallPctText.textContent = `${pct}%`;
+      const navProgressPct = document.getElementById('navProgressPct');
+      if (navProgressPct) navProgressPct.textContent = `${pct}%`;
+      const overallProgressBar = document.getElementById('overallProgressBar');
+      if (overallProgressBar) overallProgressBar.style.width = `${pct}%`;
+      const completedChecksCount = document.getElementById('completedChecksCount');
+      if (completedChecksCount) completedChecksCount.textContent = total;
 
       let streak = 0;
       for (let d = 1; d <= 90; d++) {
         if (HABITS.every(h => state.checks[`${d}_${h}`])) streak++;
         else break;
       }
-      document.getElementById('streakBig').textContent = streak;
-      document.getElementById('desktopStreak').textContent = streak;
-      document.getElementById('mobileStreak').textContent = streak;
-      document.getElementById('activePhaseBadge').textContent = `Phase ${p}: Days ${start}–${end}`;
+      const streakBig = document.getElementById('streakBig');
+      if (streakBig) streakBig.textContent = streak;
+      const desktopStreak = document.getElementById('desktopStreak');
+      if (desktopStreak) desktopStreak.textContent = streak;
+      const mobileStreak = document.getElementById('mobileStreak');
+      if (mobileStreak) mobileStreak.textContent = streak;
+      const activePhaseBadge = document.getElementById('activePhaseBadge');
+      if (activePhaseBadge) activePhaseBadge.textContent = `Phase ${p}: Days ${start}–${end}`;
     }
 
     window.toggleCheck = (d, h, v) => { state.checks[`${d}_${h}`] = v; saveState(); renderChecklist(); };
@@ -1025,7 +1498,10 @@
         }
       });
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`tab-${targetTab}`).classList.remove('hidden');
+      const targetPanel = document.getElementById(`tab-${targetTab}`);
+      if (targetPanel) {
+        targetPanel.classList.remove('hidden');
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }));
 
@@ -1071,94 +1547,10 @@
     })();
     document.querySelectorAll('.cphase-btn').forEach(btn => btn.addEventListener('click', () => {
       state.checklistPhase = Number(btn.dataset.cphase);
+      state.activePhase = state.checklistPhase;
+      saveState();
       document.querySelectorAll('.cphase-btn').forEach(b => b.className = 'cphase-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition');
       btn.className = 'cphase-btn px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-sm transition';
-      renderChecklist();
-    }));
-
-    document.getElementById('resetChecklistBtn').addEventListener('click', () => {
-      state.checks = {};
-      saveState();
-      renderChecklist();
-      showToast('Checklist progress cleared.');
-    });
-
-    // ==================== BMI CALCULATOR & FILTER WIRING ====================
-    function syncInputsFromState() {
-      document.getElementById('inpAge').value = state.age;
-      document.getElementById('inpGender').value = state.gender;
-      document.getElementById('inpFt').value = state.ft;
-      document.getElementById('inpIn').value = state.in;
-      document.getElementById('inpLbs').value = state.lbs;
-      document.getElementById('inpCm').value = state.cm;
-      document.getElementById('inpKg').value = state.kg;
-      document.getElementById('inpActivity').value = String(state.activity);
-      document.getElementById('inpExp').value = state.exp;
-      document.getElementById('inpDiet').value = state.diet;
-
-      const isImp = state.unit === 'imperial';
-      document.getElementById('imperialInputs').classList.toggle('hidden', !isImp);
-      document.getElementById('metricInputs').classList.toggle('hidden', isImp);
-      document.getElementById('unitImperialBtn').className = isImp
-        ? 'px-3.5 py-1.5 rounded-lg font-bold bg-blue-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg font-bold text-slate-600 hover:text-blue-700 transition';
-      document.getElementById('unitMetricBtn').className = !isImp
-        ? 'px-3.5 py-1.5 rounded-lg font-bold bg-blue-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg font-bold text-slate-600 hover:text-blue-700 transition';
-
-      document.querySelectorAll('.equip-btn').forEach(btn => {
-        const active = btn.dataset.equip === state.equip;
-        btn.className = active
-          ? 'equip-btn py-2.5 px-2 rounded-xl text-xs font-bold border border-blue-600 bg-blue-50 text-blue-700 transition'
-          : 'equip-btn py-2.5 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 transition';
-      });
-    }
-
-    function readInputsAndUpdate(notify = false) {
-      state.age = Math.max(14, Math.min(85, Number(document.getElementById('inpAge').value) || 21));
-      state.gender = document.getElementById('inpGender').value;
-      state.ft = Math.max(3, Math.min(7, Number(document.getElementById('inpFt').value) || 5));
-      state.in = Math.max(0, Math.min(11, Number(document.getElementById('inpIn').value) || 0));
-      state.lbs = Math.max(60, Math.min(500, Number(document.getElementById('inpLbs').value) || 183));
-      state.cm = Math.max(120, Math.min(230, Number(document.getElementById('inpCm').value) || 175));
-      state.kg = Math.max(30, Math.min(230, Number(document.getElementById('inpKg').value) || 83));
-      state.activity = Number(document.getElementById('inpActivity').value) || 1.55;
-      state.exp = document.getElementById('inpExp').value;
-      state.diet = document.getElementById('inpDiet').value;
-
-      saveState();
-      updateDashboard();
-      if (notify) showToast('PAKK21 Plan & BMI Updated!');
-    }
-
-    // Unit toggles
-    document.getElementById('unitImperialBtn').addEventListener('click', () => {
-      if (state.unit === 'imperial') return;
-      const totalInches = Math.round(state.cm / 2.54);
-      state.ft = Math.floor(totalInches / 12);
-      state.in = totalInches % 12;
-      state.lbs = Math.round(state.kg * 2.20462);
-      state.unit = 'imperial';
-      saveState();
-      syncInputsFromState();
-      updateDashboard();
-    });
-
-    document.getElementById('unitMetricBtn').addEventListener('click', () => {
-      if (state.unit === 'metric') return;
-      state.cm = Math.round(((state.ft * 12) + state.in) * 2.54);
-      state.kg = Math.round(state.lbs * 0.453592);
-      state.unit = 'metric';
-      saveState();
-      syncInputsFromState();
-      updateDashboard();
-    });
-
-    // Equipment buttons
-    document.querySelectorAll('.equip-btn').forEach(btn => btn.addEventListener('click', () => {
-      state.equip = btn.dataset.equip;
-      saveState();
-      syncInputsFromState();
       updateDashboard();
     }));
 
@@ -1181,10 +1573,22 @@
         el.addEventListener('change', renderWorkouts);
       }
     });
-    document.getElementById('filterRecipeCat').addEventListener('change', renderRecipes);
-    document.getElementById('toggleGroceryBtn').addEventListener('click', () => {
-      document.getElementById('groceryPanel').classList.toggle('hidden');
-    });
+    const filterRecipeCatEl = document.getElementById('filterRecipeCat');
+    if (filterRecipeCatEl) filterRecipeCatEl.addEventListener('change', renderRecipes);
+    const searchRecipeEl = document.getElementById('searchRecipe');
+    if (searchRecipeEl) searchRecipeEl.addEventListener('input', renderRecipes);
+    document.querySelectorAll('.rcat-chip').forEach(chip => chip.addEventListener('click', () => {
+      const catEl = document.getElementById('filterRecipeCat');
+      if (catEl) catEl.value = chip.dataset.rcat;
+      renderRecipes();
+    }));
+    const toggleGroceryBtn = document.getElementById('toggleGroceryBtn');
+    if (toggleGroceryBtn) {
+      toggleGroceryBtn.addEventListener('click', () => {
+        const panel = document.getElementById('groceryPanel');
+        if (panel) panel.classList.toggle('hidden');
+      });
+    }
 
     // Modal close
     document.getElementById('closeModalBtn').addEventListener('click', () => {
@@ -1195,6 +1599,123 @@
         document.getElementById('exerciseModal').classList.add('hidden');
       }
     });
+
+    // Personal Goal & Priority Muscle Quiz listeners
+    document.querySelectorAll('.quiz-goal-btn').forEach(btn => btn.addEventListener('click', () => {
+      state.bodyGoal = btn.dataset.goal;
+      saveState();
+      updateDashboard();
+    }));
+    document.querySelectorAll('.quiz-muscle-btn').forEach(btn => btn.addEventListener('click', () => {
+      state.focusMuscle = btn.dataset.muscle;
+      saveState();
+      updateDashboard();
+    }));
+    document.querySelectorAll('.quiz-muscle-btn').forEach(btn => btn.addEventListener('click', () => {
+      state.focusMuscle = btn.dataset.muscle;
+      saveState();
+      renderQuizState();
+    }));
+    const applyQuizBtn = document.getElementById('applyQuizBtn');
+    if (applyQuizBtn) {
+      applyQuizBtn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          if (b.dataset.tab === 'workouts') {
+            b.classList.add('tab-active');
+            b.classList.remove('text-slate-600', 'text-slate-500');
+          } else {
+            b.classList.remove('tab-active');
+            b.classList.add(b.closest('#mobileBottomNav') ? 'text-slate-500' : 'text-slate-600');
+          }
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        const wkPanel = document.getElementById('tab-workouts');
+        if (wkPanel) wkPanel.classList.remove('hidden');
+
+        const muscleSel = document.getElementById('filterMuscle');
+        if (muscleSel) muscleSel.value = state.focusMuscle || 'Abs & Core';
+        const splitSel = document.getElementById('filterSplitDay');
+        if (splitSel) splitSel.value = 'all';
+        renderWorkouts();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(`Showing ${state.focusMuscle} workouts!`);
+      });
+    }
+
+    function syncInputsFromState() {
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+      setVal('inpAge', state.age);
+      setVal('inpGender', state.gender);
+      setVal('inpFt', state.ft);
+      setVal('inpIn', state.in);
+      setVal('inpLbs', state.lbs);
+      setVal('inpCm', state.cm);
+      setVal('inpKg', state.kg);
+      setVal('inpActivity', state.activity);
+      setVal('inpExp', state.exp);
+      setVal('inpDiet', state.diet);
+
+      const isImp = state.unit === 'imperial';
+      const impBox = document.getElementById('imperialInputs');
+      const metBox = document.getElementById('metricInputs');
+      if (impBox) impBox.classList.toggle('hidden', !isImp);
+      if (metBox) metBox.classList.toggle('hidden', isImp);
+
+      const impBtn = document.getElementById('unitImperialBtn');
+      const metBtn = document.getElementById('unitMetricBtn');
+      if (impBtn) impBtn.className = isImp ? 'px-3.5 py-1.5 rounded-lg font-bold bg-blue-600 text-white transition' : 'px-3.5 py-1.5 rounded-lg font-bold text-slate-600 hover:text-blue-700 transition';
+      if (metBtn) metBtn.className = !isImp ? 'px-3.5 py-1.5 rounded-lg font-bold bg-blue-600 text-white transition' : 'px-3.5 py-1.5 rounded-lg font-bold text-slate-600 hover:text-blue-700 transition';
+
+      document.querySelectorAll('.equip-btn').forEach(btn => {
+        const active = btn.dataset.equip === state.equip;
+        btn.className = active
+          ? 'equip-btn py-2.5 px-2 rounded-xl text-xs font-bold border border-blue-600 bg-blue-50 text-blue-700 transition'
+          : 'equip-btn py-2.5 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 transition';
+      });
+    }
+
+    function readInputsAndUpdate(toast = false) {
+      const getNum = (id, fallback) => { const el = document.getElementById(id); const v = el ? parseFloat(el.value) : NaN; return Number.isFinite(v) ? v : fallback; };
+      const getStr = (id, fallback) => { const el = document.getElementById(id); return el ? el.value : fallback; };
+
+      state.age = getNum('inpAge', state.age);
+      state.gender = getStr('inpGender', state.gender);
+      state.ft = getNum('inpFt', state.ft);
+      state.in = getNum('inpIn', state.in);
+      state.lbs = getNum('inpLbs', state.lbs);
+      state.cm = getNum('inpCm', state.cm);
+      state.kg = getNum('inpKg', state.kg);
+      state.activity = getNum('inpActivity', state.activity);
+      state.exp = getStr('inpExp', state.exp);
+      state.diet = getStr('inpDiet', state.diet);
+
+      saveState();
+      updateDashboard();
+      if (toast) showToast('PAKK21 Plan Updated!');
+    }
+
+    const unitImpBtn = document.getElementById('unitImperialBtn');
+    const unitMetBtn = document.getElementById('unitMetricBtn');
+    if (unitImpBtn) unitImpBtn.addEventListener('click', () => {
+      if (state.unit === 'imperial') return;
+      state.unit = 'imperial';
+      const totalIn = state.cm / 2.54;
+      state.ft = Math.floor(totalIn / 12);
+      state.in = Math.round(totalIn % 12);
+      state.lbs = Math.round(state.kg * 2.20462);
+      saveState(); syncInputsFromState(); updateDashboard();
+    });
+    if (unitMetBtn) unitMetBtn.addEventListener('click', () => {
+      if (state.unit === 'metric') return;
+      state.unit = 'metric';
+      state.cm = Math.round(((state.ft * 12) + state.in) * 2.54);
+      state.kg = Math.round(state.lbs * 0.453592);
+      saveState(); syncInputsFromState(); updateDashboard();
+    });
+    document.querySelectorAll('.equip-btn').forEach(btn => btn.addEventListener('click', () => {
+      state.equip = btn.dataset.equip;
+      saveState(); syncInputsFromState(); updateDashboard();
+    }));
 
     window.addEventListener('DOMContentLoaded', () => {
       syncInputsFromState();
