@@ -126,7 +126,7 @@
           </div>
           <div>
             <h1 class="text-xl font-black tracking-tight text-slate-900 leading-none">PAKK<span class="text-blue-600">21</span></h1>
-            <p class="text-[11px] text-slate-500 font-medium tracking-wide">By Prahash Patel</p>
+            <p class="text-[11px] text-slate-500 font-semibold tracking-wide">By Prahash Patel</p>
           </div>
         </div>
         <div class="flex lg:hidden items-center gap-1.5 text-xs font-bold bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full border border-blue-200">
@@ -556,47 +556,27 @@
       vegan: 'Vegan High-Protein',
       pescatarian: 'Pescatarian'
     };
-
-    // ==================== REAL HUMAN WORKOUT PHOTO LIBRARY ====================
-    const FALLBACK_PHOTO = 'https://placehold.co/640x400/EFF6FF/2563EB?text=PAKK21+Workout+Form';
-
-    const EXERCISE_PHOTOS = {
-      'Barbell Back Squats': 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=800&q=80',
-      'Romanian Deadlifts (RDL)': 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80',
-      'Bulgarian Split Squats': 'https://images.unsplash.com/photo-1434608519344-49d77a699e1d?auto=format&fit=crop&w=800&q=80',
-      'Walking Lunges': 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80',
-      'Goblet Squats': 'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=800&q=80',
-      'Hanging Leg Raises': 'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=800&q=80',
-      'Kneeling Cable Crunches': 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80',
-      'Ab Wheel Rollouts': 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80',
-      'Decline Weighted Sit-Ups': 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
-      'Bicycle Crunches': 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80',
-      'Reverse Crunches': 'https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?auto=format&fit=crop&w=800&q=80',
-      'Weighted Russian Twists': 'https://images.unsplash.com/photo-1571019613576-2b22c76fd955?auto=format&fit=crop&w=800&q=80',
-      'Forearm Plank': 'https://images.unsplash.com/photo-1566241142559-40e1dab266c6?auto=format&fit=crop&w=800&q=80',
-      'Dead Bug': 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
-      'Mountain Climbers': 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=80',
-      'Barbell Bench Press': 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80',
-      'Incline Dumbbell Press': 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80',
-      'Cable Crossovers': 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80',
-      'Push-Ups': 'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=800&q=80',
-      'Lat Pulldowns': 'https://images.unsplash.com/photo-1581009137042-c552e485697a?auto=format&fit=crop&w=800&q=80',
-      'Pull-Ups': 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=800&q=80',
-      'Chest-Supported DB Rows': 'https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?auto=format&fit=crop&w=800&q=80',
-      'Seated Cable Rows': 'https://images.unsplash.com/photo-1581009137042-c552e485697a?auto=format&fit=crop&w=800&q=80',
-      'Conventional Deadlifts': 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80',
-      'Seated DB Overhead Press': 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80',
-      'Dumbbell Lateral Raises': 'https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?auto=format&fit=crop&w=800&q=80',
-      'Cable Face Pulls': 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80',
-      'Bench Dips (Triceps)': 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80',
-      'Dumbbell Hammer Curls': 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80',
-      'Incline Treadmill Walk': 'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=800&q=80',
-      '30s / 60s HIIT Sprints': 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=80',
-      'Kettlebell Swings': 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80'
+    const DIET_TO_RECIPE_CAT = {
+      indian_veg_eggs: 'Indian Veg + Eggs',
+      indian_chicken_baked: 'Indian Chicken & Baked',
+      indian_pure_veg: 'Pure Veg',
+      omnivore: 'Omnivore / Halal',
+      halal: 'Omnivore / Halal',
+      high_protein_budget: 'High-Protein Budget',
+      keto: 'Keto / Low-Carb',
+      vegan: 'Vegan',
+      pescatarian: 'Pescatarian'
     };
+    const EQUIP_TO_FILTER = {
+      gym: 'all',
+      dumbbells: 'Home Dumbbells',
+      bodyweight: 'Bodyweight Only'
+    };
+    const FALLBACK_PHOTO = 'https://placehold.co/600x400/EFF6FF/1D4ED8?text=PAKK21+Form';
+    const EXERCISE_PHOTOS = {};
 
     function getExercisePhotoHTML(ex, heightClass = 'h-48', showOverlay = true) {
-      const url = EXERCISE_PHOTOS[ex.name] || FALLBACK_PHOTO;
+      const url = EXERCISE_PHOTOS[ex.name] || `https://placehold.co/600x400/EFF6FF/1D4ED8?text=${encodeURIComponent(ex.name)}`;
       return `
         <div class="relative w-full ${heightClass} overflow-hidden bg-blue-50">
           <img
@@ -730,13 +710,34 @@
       let bmr = (10 * weightKg) + (6.25 * heightCm) - (5 * state.age);
       bmr += state.gender === 'male' ? 5 : -161;
       const tdee = bmr * Number(state.activity);
-      const cutCals = Math.max(state.gender === 'male' ? 1500 : 1200, Math.round((tdee - 550) / 10) * 10);
-      const pro = Math.round(weightLbs * 0.9);
+
+      // Adapt calorie target, deficit/surplus, protein, water & steps according to BMI
+      let deficit = 550;
+      let goalMode = 'Fat-Loss Cut';
+      let stepBase = state.exp === 'beginner' ? 9500 : (state.exp === 'intermediate' ? 10500 : 12000);
+      if (bmi < 18.5) {
+        deficit = -250; // Lean surplus for underweight
+        goalMode = 'Lean Bulk / Muscle Gain';
+        stepBase = Math.max(7000, stepBase - 2500);
+      } else if (bmi < 25) {
+        deficit = 300; // Mild recomposition deficit
+        goalMode = 'Body Recomposition';
+      } else if (bmi < 30) {
+        deficit = 550; // Steady abs cut
+        goalMode = 'Fat-Loss Cut';
+      } else {
+        deficit = 650; // Aggressive safe cut
+        goalMode = 'Accelerated Fat-Loss Cut';
+        stepBase = Math.max(8500, stepBase - 1000);
+      }
+
+      const cutCals = Math.max(state.gender === 'male' ? 1500 : 1200, Math.round((tdee - deficit) / 10) * 10);
+      const pro = Math.round(weightLbs * (bmi >= 30 ? 0.85 : 0.9));
       const fats = Math.round((cutCals * 0.27) / 9);
       const carbs = Math.max(50, Math.round((cutCals - (pro * 4) - (fats * 9)) / 4));
       const waterL = (weightKg * 0.042).toFixed(1);
-      const steps = state.exp === 'beginner' ? '9,500' : (state.exp === 'intermediate' ? '10,500' : '12,000');
-      return { bmi, minKg, maxKg, bmr: Math.round(bmr), tdee: Math.round(tdee), cutCals, pro, carbs, fats, waterL, steps };
+      const steps = stepBase.toLocaleString();
+      return { bmi, minKg, maxKg, bmr: Math.round(bmr), tdee: Math.round(tdee), cutCals, pro, carbs, fats, waterL, steps, goalMode, deficit };
     }
 
     function updateDashboard() {
@@ -769,9 +770,19 @@
       document.getElementById('planExpLabel').textContent = expName;
       document.getElementById('planEquipLabel').textContent = eqName;
       document.getElementById('goalSummaryBanner').textContent =
-        `Your PAKK21 90-day cut targets ${m.cutCals.toLocaleString()} kcal/day (${m.pro}g protein) with an ${expName}-level ${eqName} split and "${DIET_LABELS[state.diet]}" nutrition. Hit ${m.waterL}L water and ${m.steps} steps daily.`;
+        `Mode: ${m.goalMode} (BMI ${m.bmi.toFixed(1)}). Your PAKK21 90-day plan targets ${m.cutCals.toLocaleString()} kcal/day (${m.pro}g protein) with an ${expName}-level ${eqName} split and "${DIET_LABELS[state.diet]}" nutrition. Hit ${m.waterL}L water and ${m.steps} steps daily.`;
 
-      renderPhases(expName, eqName);
+      // Sync workout equipment filter & recipe diet filter when plan recalculates
+      const equipFilterEl = document.getElementById('filterEquipLib');
+      if (equipFilterEl && EQUIP_TO_FILTER[state.equip] !== undefined) {
+        equipFilterEl.value = EQUIP_TO_FILTER[state.equip];
+      }
+      const recipeFilterEl = document.getElementById('filterRecipeCat');
+      if (recipeFilterEl && DIET_TO_RECIPE_CAT[state.diet]) {
+        recipeFilterEl.value = DIET_TO_RECIPE_CAT[state.diet];
+      }
+
+      renderPhases(expName, eqName, m);
       populateSplitDayFilter();
       renderWorkouts();
       renderRecipes();
@@ -807,12 +818,12 @@
       sel.innerHTML = `<option value="all">All Days (Full Library)</option>` + days.map(d => `<option value="${d}">${d}</option>`).join('');
       if (days.includes(prev)) sel.value = prev;
     }
-
-    function renderPhases(expName, eqName) {
+    function renderPhases(expName, eqName, m) {
+      const targetText = m ? `${m.cutCals.toLocaleString()} kcal • ${m.pro}g P • ${m.steps} steps` : '10,000+ daily steps baseline';
       const phases = [
-        { tag: 'Phase 1', days: 'Days 1–30', title: 'Foundation & Habit Calibration', badge: 'bg-sky-100 text-sky-700', desc: `Master form on your ${eqName} exercises and lock in consistent calorie & protein intake.`, list: ['Hit daily kcal & protein floor', 'Direct core training 2× / week', '10,000+ daily steps baseline'] },
-        { tag: 'Phase 2', days: 'Days 31–60', title: 'Definition & Progressive Overload', badge: 'bg-blue-100 text-blue-700', desc: 'Add weight/reps on weighted abs and layer in 30s/60s HIIT finishers for accelerated fat loss.', list: ['Progressive overload every 1–2 wks', 'Weighted core 3× / week', 'HIIT sprints 1–2× / week'] },
-        { tag: 'Phase 3', days: 'Days 61–90', title: 'Peak Cut & Detail Polish', badge: 'bg-indigo-100 text-indigo-700', desc: 'Sharpen lower-ab and oblique lines with high-output core circuits, hydration, and sleep.', list: ['3-round metabolic core circuits', '3.5L+ daily water & low bloat', '7–8 hrs nightly sleep'] }
+        { tag: 'Phase 1', days: 'Days 1–30', title: `Foundation (${m ? m.goalMode : 'Calibration'})`, badge: 'bg-sky-100 text-sky-700', desc: `Master form on your ${eqName} exercises and lock in consistent calorie & protein intake.`, list: [`Target: ${targetText}`, 'Direct core training 2× / week', `Hydration: ${m ? m.waterL : '3.5'}L water / day`] },
+        { tag: 'Phase 2', days: 'Days 31–60', title: 'Definition & Progressive Overload', badge: 'bg-blue-100 text-blue-700', desc: `Add weight/reps on ${eqName} core work and layer in 30s/60s HIIT finishers for ${m && m.bmi < 18.5 ? 'lean conditioning' : 'accelerated fat loss'}.`, list: ['Progressive overload every 1–2 wks', 'Weighted core 3× / week', 'HIIT sprints 1–2× / week'] },
+        { tag: 'Phase 3', days: 'Days 61–90', title: 'Peak Cut & Detail Polish', badge: 'bg-indigo-100 text-indigo-700', desc: 'Sharpen lower-ab and oblique lines with high-output core circuits, hydration, and sleep.', list: ['3-round metabolic core circuits', `${m ? m.waterL : '3.5'}L+ daily water & low bloat`, '7–8 hrs nightly sleep'] }
       ];
       document.getElementById('phasesContainer').innerHTML = phases.map(p => `
         <div class="pakk-card p-5 flex flex-col justify-between space-y-4">
@@ -1072,7 +1083,123 @@
       showToast('Checklist progress cleared.');
     });
 
-    window.addEventListener('DOMContentLoaded', updateDashboard);
+    // ==================== BMI CALCULATOR & FILTER WIRING ====================
+    function syncInputsFromState() {
+      document.getElementById('inpAge').value = state.age;
+      document.getElementById('inpGender').value = state.gender;
+      document.getElementById('inpFt').value = state.ft;
+      document.getElementById('inpIn').value = state.in;
+      document.getElementById('inpLbs').value = state.lbs;
+      document.getElementById('inpCm').value = state.cm;
+      document.getElementById('inpKg').value = state.kg;
+      document.getElementById('inpActivity').value = String(state.activity);
+      document.getElementById('inpExp').value = state.exp;
+      document.getElementById('inpDiet').value = state.diet;
+
+      const isImp = state.unit === 'imperial';
+      document.getElementById('imperialInputs').classList.toggle('hidden', !isImp);
+      document.getElementById('metricInputs').classList.toggle('hidden', isImp);
+      document.getElementById('unitImperialBtn').className = isImp
+        ? 'px-3.5 py-1.5 rounded-lg font-bold bg-blue-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg font-bold text-slate-600 hover:text-blue-700 transition';
+      document.getElementById('unitMetricBtn').className = !isImp
+        ? 'px-3.5 py-1.5 rounded-lg font-bold bg-blue-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg font-bold text-slate-600 hover:text-blue-700 transition';
+
+      document.querySelectorAll('.equip-btn').forEach(btn => {
+        const active = btn.dataset.equip === state.equip;
+        btn.className = active
+          ? 'equip-btn py-2.5 px-2 rounded-xl text-xs font-bold border border-blue-600 bg-blue-50 text-blue-700 transition'
+          : 'equip-btn py-2.5 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 transition';
+      });
+    }
+
+    function readInputsAndUpdate(notify = false) {
+      state.age = Math.max(14, Math.min(85, Number(document.getElementById('inpAge').value) || 21));
+      state.gender = document.getElementById('inpGender').value;
+      state.ft = Math.max(3, Math.min(7, Number(document.getElementById('inpFt').value) || 5));
+      state.in = Math.max(0, Math.min(11, Number(document.getElementById('inpIn').value) || 0));
+      state.lbs = Math.max(60, Math.min(500, Number(document.getElementById('inpLbs').value) || 183));
+      state.cm = Math.max(120, Math.min(230, Number(document.getElementById('inpCm').value) || 175));
+      state.kg = Math.max(30, Math.min(230, Number(document.getElementById('inpKg').value) || 83));
+      state.activity = Number(document.getElementById('inpActivity').value) || 1.55;
+      state.exp = document.getElementById('inpExp').value;
+      state.diet = document.getElementById('inpDiet').value;
+
+      saveState();
+      updateDashboard();
+      if (notify) showToast('PAKK21 Plan & BMI Updated!');
+    }
+
+    // Unit toggles
+    document.getElementById('unitImperialBtn').addEventListener('click', () => {
+      if (state.unit === 'imperial') return;
+      const totalInches = Math.round(state.cm / 2.54);
+      state.ft = Math.floor(totalInches / 12);
+      state.in = totalInches % 12;
+      state.lbs = Math.round(state.kg * 2.20462);
+      state.unit = 'imperial';
+      saveState();
+      syncInputsFromState();
+      updateDashboard();
+    });
+
+    document.getElementById('unitMetricBtn').addEventListener('click', () => {
+      if (state.unit === 'metric') return;
+      state.cm = Math.round(((state.ft * 12) + state.in) * 2.54);
+      state.kg = Math.round(state.lbs * 0.453592);
+      state.unit = 'metric';
+      saveState();
+      syncInputsFromState();
+      updateDashboard();
+    });
+
+    // Equipment buttons
+    document.querySelectorAll('.equip-btn').forEach(btn => btn.addEventListener('click', () => {
+      state.equip = btn.dataset.equip;
+      saveState();
+      syncInputsFromState();
+      updateDashboard();
+    }));
+
+    // Live input listeners
+    ['inpAge', 'inpGender', 'inpFt', 'inpIn', 'inpLbs', 'inpCm', 'inpKg', 'inpActivity', 'inpExp', 'inpDiet'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', () => readInputsAndUpdate(false));
+        el.addEventListener('change', () => readInputsAndUpdate(false));
+      }
+    });
+
+    document.getElementById('generatePlanBtn').addEventListener('click', () => readInputsAndUpdate(true));
+
+    // Workout & Diet filters
+    ['searchExercise', 'filterMuscle', 'filterSplitDay', 'filterEquipLib'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', renderWorkouts);
+        el.addEventListener('change', renderWorkouts);
+      }
+    });
+    document.getElementById('filterRecipeCat').addEventListener('change', renderRecipes);
+    document.getElementById('toggleGroceryBtn').addEventListener('click', () => {
+      document.getElementById('groceryPanel').classList.toggle('hidden');
+    });
+
+    // Modal close
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('exerciseModal').classList.add('hidden');
+    });
+    document.getElementById('exerciseModal').addEventListener('click', (e) => {
+      if (e.target.id === 'exerciseModal') {
+        document.getElementById('exerciseModal').classList.add('hidden');
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncInputsFromState();
+      updateDashboard();
+    });
   </script>
 </body>
 </html>
